@@ -1,0 +1,3142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>零基础英语语法大全（课件版）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231D63D8'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Georgia' font-weight='bold' fill='%23fff' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js" defer></script>
+<style>
+:root{
+  --bg:#ffffff;
+  --bg-alt:#f4f7fb;
+  --ink:#1f2a37;
+  --muted:#5b6b7f;
+  --primary:#1d63d8;
+  --primary-dark:#154b9e;
+  --primary-light:#eaf1fc;
+  --accent:#e58a1d;
+  --ok:#1f9d6d;
+  --err:#d64545;
+  --border:#e3e8f0;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{
+  margin:0;color:var(--ink);background:var(--bg);
+  font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  font-size:15.5px;line-height:1.75;
+}
+img,svg{vertical-align:middle}
+a{color:var(--primary);text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+/* ===== 顶部导航 ===== */
+.topnav{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);
+  border-bottom:1px solid var(--border);
+}
+.topnav .wrap{display:flex;align-items:center;gap:24px;height:56px}
+.nav-brand{font-weight:900;color:var(--primary-dark);white-space:nowrap;font-size:16px;text-decoration:none;cursor:pointer}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  padding:6px 12px;border-radius:8px;color:var(--muted);font-size:14px;white-space:nowrap;
+}
+.nav-links a:hover{color:var(--primary);background:var(--primary-light)}
+.nav-links a.active{color:var(--primary);background:var(--primary-light);font-weight:700}
+
+/* ===== Hero ===== */
+.hero{background:linear-gradient(180deg,#1d63d8 0%,#1757bd 100%);color:#fff;padding:64px 0 60px}
+.hero .tag{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:2px;margin-bottom:18px;
+}
+.hero h1{margin:0 0 12px;font-size:38px;line-height:1.25;font-weight:900;letter-spacing:1px}
+.hero .sub{font-size:17px;opacity:.92;margin:0 0 28px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  border-radius:8px;padding:8px 14px;font-size:14px;
+}
+.stat b{font-size:18px;display:block;line-height:1.3}
+.stat span{opacity:.85;font-size:13px}
+
+/* ===== 区块 ===== */
+.sec{padding:52px 0}
+.sec.alt{background:var(--bg-alt)}
+.sec-head{margin-bottom:22px}
+.sec-kicker{display:inline-block;color:var(--primary);font-weight:900;font-size:14px;letter-spacing:1px;margin-bottom:6px}
+.sec-title{margin:0;font-size:26px;font-weight:900;line-height:1.3}
+.sec-sub{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+.sec-head-line{height:3px;width:52px;background:var(--primary);border-radius:2px;margin-top:10px}
+
+/* ===== 通用组件 ===== */
+.card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px 20px;
+}
+.grid{display:grid;gap:14px}
+.g5{grid-template-columns:repeat(5,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:1000px){.g5{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.g5,.g4,.g3,.g2{grid-template-columns:1fr}}
+.card-title{font-weight:700;font-size:16px;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.card .en{color:var(--primary);font-weight:700}
+.card .mean{color:var(--muted);font-size:13.5px;margin-top:2px}
+.card .ex{margin-top:8px;font-size:14px;border-top:1px dashed var(--border);padding-top:8px}
+.card .ex b{font-weight:700}
+.card .cn{color:var(--muted);font-size:13px}
+
+/* 表格 */
+.tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:var(--radius)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:640px}
+th,td{padding:9px 12px;border:1px solid var(--border);text-align:left;font-size:14px}
+th{background:var(--primary-light);color:var(--primary-dark);font-weight:700}
+tbody tr:nth-child(even){background:#fafcff}
+td .en{color:var(--primary);font-weight:700}
+.hl{color:var(--accent);font-weight:700}
+.ok{color:var(--ok);font-weight:700}
+.err{color:var(--err);font-weight:700}
+
+/* 时态卡片 */
+.tense-card .t-form{
+  display:inline-block;background:var(--primary-light);color:var(--primary-dark);
+  font-weight:700;border-radius:6px;padding:2px 10px;margin-bottom:6px;font-size:14px;
+}
+.tense-card .t-mean{font-size:14px;color:var(--muted)}
+.tense-card .t-ex{margin-top:8px;font-size:14px}
+.tense-card .t-ex b{color:var(--primary)}
+.tense-card .t-flags{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.flag{background:#f0f4fa;border:1px solid var(--border);border-radius:999px;padding:1px 10px;font-size:12.5px;color:var(--muted)}
+
+/* 介词卡片（纵向：图 + 单词 + 含义 + 例句） */
+.prep-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.prep-card svg{flex:none;width:64px;height:64px}
+.prep-card .pc-txt{flex:1;min-width:0;width:100%}
+.prep-card .pc-word{font-weight:900;color:var(--primary-dark);font-size:18px}
+.prep-card .pc-mean{color:var(--muted);font-size:13px;margin-top:2px}
+.prep-card .pc-ex{font-size:13px;color:var(--ink);margin-top:6px;line-height:1.5}
+.prep-card .pc-cn{color:var(--muted);font-size:12px}
+
+/* 字母 */
+.letters{display:flex;flex-wrap:wrap;gap:8px}
+.letter{
+  width:56px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1px solid var(--border);border-radius:8px;background:#fff;
+}
+.letter b{font-size:19px;color:var(--primary-dark);font-family:Georgia,'Times New Roman',serif}
+.letter span{font-size:12px;color:var(--muted);font-family:Georgia,serif}
+
+/* 辨析 */
+.diff-card .dc-title{font-weight:900;font-size:17px;color:var(--primary-dark);margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--primary-light)}
+.diff-card .dc-row{display:flex;gap:8px;margin:6px 0;font-size:14.5px}
+.diff-card .dc-row b{color:var(--primary);flex:none}
+
+
+/* 脚注 */
+.note-box{background:#fff8ec;border:1px solid #f3ddb0;border-radius:var(--radius);padding:12px 16px;font-size:14px;color:#7a5b1e;margin-top:14px}
+.note-box b{color:#a4710a}
+
+/* 页脚 */
+.footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13.5px;background:#fff}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
+  background:var(--primary);color:#fff;border:none;font-size:18px;cursor:pointer;
+  box-shadow:0 4px 14px rgba(29,99,216,.35);opacity:0;pointer-events:none;transition:.25s;z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+
+/* 图表容器 */
+.chart-box{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+#grammarTree{width:100%;height:470px}
+@media (max-width:560px){#grammarTree{height:400px}}
+.chart-fallback{display:none}
+.chart-fallback.show{display:block}
+.chart-fallback ul{margin:8px 0 0;padding-left:20px}
+
+/* 音标卡片 */
+.ipa-card{display:inline-flex;align-items:baseline;gap:3px;padding:2px 7px;border:1px solid #dbe3f0;border-radius:6px;background:#fff}
+.ipa-card .sym{font-size:13.5px;font-family:Georgia,'Times New Roman',serif;color:var(--primary-dark);font-weight:700;line-height:1.4}
+.ipa-card .cn{font-size:9px;color:var(--muted)}
+.ipa-blocks{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;margin-top:14px}
+.ipa-box{border:1px solid #dbe3f0;border-radius:12px;padding:12px 14px;background:#fbfcfe}
+.ipa-box-title{font-weight:800;color:var(--primary-dark);font-size:15px;margin-bottom:8px;border-bottom:2px solid var(--primary);padding-bottom:5px;display:inline-block}
+.ipa-sub{border:1px dashed #c9d6ea;border-radius:8px;padding:8px 10px;margin-bottom:10px;background:#fff}
+.ipa-sub-title{font-weight:700;color:var(--primary);font-size:13px;margin-bottom:2px}
+.ipa-ctg{font-size:12.5px;margin:7px 0 2px;color:#33404f}
+.ipa-why2{font-size:11px;color:#8a97a8;margin-left:6px;font-weight:400}
+.ipa-chips{display:flex;flex-wrap:wrap;gap:4px}
+@media (max-width:760px){.ipa-blocks{grid-template-columns:1fr}}
+.hl-legend{font-size:13px;margin:0 0 10px;line-height:1.9}
+.hl-s{background:#ffdcdc;padding:0 3px;border-radius:3px}
+.hl-v{background:#d7e7ff;padding:0 3px;border-radius:3px}
+.hl-o{background:#d9f2dc;padding:0 3px;border-radius:3px}
+.hl-io{background:#f6e3c2;padding:0 3px;border-radius:3px}
+.hl-p{background:#ffe8cf;padding:0 3px;border-radius:3px}
+.hl-c{background:#e9dfff;padding:0 3px;border-radius:3px}
+.hl-adv{background:#fff2b8;padding:0 3px;border-radius:3px}
+.hl-cl{background:#d4f1ec;padding:0 3px;border-radius:3px}
+
+/* 发音单词（hover/点击提示） */
+.tts-word{border-bottom:1px dotted rgba(29,99,216,.38);cursor:default;border-radius:3px}
+.tts-word.speaking{background:#dbeafe;border-bottom-color:transparent}
+.tts-tip{
+  position:fixed;left:0;top:0;z-index:120;display:none;align-items:baseline;gap:8px;
+  padding:7px 12px 8px;background:#111827;color:#fff;border-radius:10px;
+  box-shadow:0 10px 28px rgba(15,23,42,.28);pointer-events:none;white-space:nowrap;
+  max-width:calc(100vw - 16px);line-height:1.35;
+}
+.tts-tip.show{display:flex}
+.tts-tip-word{font-weight:700;font-size:15px;letter-spacing:.2px}
+.tts-tip-ipa{font-size:14px;color:#93c5fd;font-family:'Lucida Grande','Segoe UI',-apple-system,sans-serif;letter-spacing:.2px}
+.tts-tip::after{
+  content:'';position:absolute;left:var(--ax,50%);bottom:-5px;width:10px;height:10px;
+  background:#111827;transform:translateX(-50%) rotate(45deg);border-radius:2px;
+}
+.tts-tip.below::after{bottom:auto;top:-5px}
+
+/* 技巧卡片 */
+.tip-card .tip-no{display:inline-block;background:var(--primary);color:#fff;font-weight:700;border-radius:6px;padding:1px 9px;font-size:13px;margin-bottom:8px}
+.tip-card .tip-title{font-weight:900;font-size:16px;color:var(--primary-dark);margin-bottom:6px}
+.tip-card .tip-body{font-size:14px;line-height:1.75}
+.tip-card .tip-body .ok{color:var(--ok);font-weight:700}
+.tip-card .tip-body .err{color:var(--err);font-weight:700}
+
+/* 下拉导航 */
+.nav-item{position:relative}
+.nav-drop{position:absolute;top:100%;margin-top:6px;left:0;min-width:212px;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 28px rgba(31,42,55,.14);padding:8px;display:none;z-index:70}
+.nav-drop::before{content:'';position:absolute;left:0;right:0;top:-8px;height:8px}
+.nav-item:hover .nav-drop,.nav-item.open .nav-drop{display:block}
+.nav-drop a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink);font-size:13.5px;white-space:nowrap}
+.nav-drop a:hover{background:var(--primary-light);color:var(--primary)}
+.nav-drop a.active{background:var(--primary-light);color:var(--primary);font-weight:700}
+
+/* 移动端触控优化 */
+@media (max-width:640px){
+  .topnav .wrap{height:auto;min-height:56px;flex-wrap:wrap;padding:6px 16px 6px 104px}
+  #toTop{width:48px;height:48px;font-size:20px}
+}
+@media (hover:none){
+  .nav-links{display:none}
+}
+@media (hover:hover){
+  .nav-links{overflow:visible}
+}
+@media (hover:hover) and (max-width:1199px){
+  .nav-links{overflow-x:auto}
+  .nav-drop{display:none!important}
+}
+
+/* ---------- 左侧悬浮目录树（圆角悬浮框 · 三级手风琴） ---------- */
+#sideTree{position:fixed;top:16px;left:16px;bottom:auto;width:252px;max-height:calc(100vh - 32px);background:#fff;border:1px solid #e6ebf3;border-radius:16px;box-shadow:0 12px 36px rgba(16,42,84,.14);z-index:80;padding:10px 10px 12px;font-size:13px;overflow-y:auto;transition:transform .25s ease,opacity .25s ease}
+.st-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;padding:2px 8px 8px;border-bottom:1px solid #eef1f6}
+.st-title{font-weight:800;color:#1d63d8;font-size:13px;letter-spacing:1px}
+#stCollapse{width:26px;height:26px;border:none;background:transparent;color:#57606a;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:8px}
+#stCollapse:hover{background:#f0f5ff;color:#1d63d8}
+#stList{list-style:none;margin:0;padding:0}
+#stList .tl1{margin:1px 0}
+#stList .tl1-head{display:flex;align-items:center;gap:3px;padding:5px 8px;border-radius:8px;color:#24292f;font-weight:600;text-decoration:none;line-height:1.45;cursor:pointer;user-select:none}
+#stList .tl1-head:hover{background:#f0f5ff;color:#1d63d8}
+#stList .tl1-head.active{color:#1d63d8;background:#e8f0ff}
+#stList .arr{width:12px;height:12px;flex:none;color:#9aa6b5;transition:transform .18s ease}
+#stList .tl1.open>.tl1-head .arr{transform:rotate(90deg);color:#1d63d8}
+#stList ul.tl2{display:none;list-style:none;margin:0 0 0 9px;padding:2px 0 3px 10px;border-left:1px solid #e8ecf1}
+#stList .tl1.open>ul.tl2{display:block}
+#stList ul.tl2>li{margin:1px 0}
+#stList .tl2-head{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:3px 8px;border-radius:6px;color:#57606a;text-decoration:none;font-size:12.5px;line-height:1.45;cursor:pointer;user-select:none}
+#stList .tl2-head:hover{color:#1d63d8;background:#f6f8fa}
+#stList .tl2-head.active{color:#1d63d8;font-weight:600;background:#f0f5ff}
+#stList .tl2-head.has-sub::after{content:'▸';font-size:10px;color:#9aa6b5;flex:none;transition:transform .18s ease}
+#stList .tl2.open>.tl2-head.has-sub::after{transform:rotate(90deg);color:#1d63d8}
+#stList ul.tl3{display:none;list-style:none;margin:0;padding:1px 0 2px 12px}
+#stList .tl2.open>ul.tl3{display:block}
+#stList .tl3 li a{display:block;padding:2px 8px;border-radius:5px;color:#8a97a8;font-size:12px;line-height:1.45;text-decoration:none}
+#stList .tl3 li a:hover{color:#1d63d8;background:#f6f8fa}
+#stOpen{position:fixed;left:16px;top:9px;z-index:70;display:flex;align-items:center;gap:6px;border:1px solid #dfe6f2;background:#fff;color:#1d63d8;font-size:13px;font-weight:600;padding:9px 14px;border-radius:12px;cursor:pointer;box-shadow:0 6px 20px rgba(16,42,84,.12);font-family:inherit}
+#stOpen:hover{background:#eef4ff}
+@media (max-width:1199px){
+  .topnav .wrap{padding-left:104px}
+  #sideTree{transform:translateX(-105%);width:288px;max-height:none;top:0;left:0;bottom:0;border-radius:0;border:none;box-shadow:6px 0 24px rgba(0,0,0,.16)}
+  #sideTree.mobile-open{transform:translateX(0)}
+  body.tree-open{overflow:hidden}
+  body.tree-open::before{content:'';position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:75}
+}
+@media (min-width:1200px){
+  body{padding-left:282px;transition:padding-left .25s ease}
+  body.side-collapsed{padding-left:0}
+  .hero{margin-left:-282px;width:calc(100% + 282px);padding-left:282px;transition:margin-left .25s ease,padding-left .25s ease}
+  body.side-collapsed .hero{margin-left:0;width:auto;padding-left:0}
+  body.side-collapsed #sideTree{transform:translateX(-112%);opacity:0;pointer-events:none}
+  #stOpen{display:none}
+  body.side-collapsed #stOpen{display:flex}
+}
+.chart-box.no-chart #grammarTree{display:none}
+
+/* ===== 单词拼读（输入单词 → 发音 + 音标） ===== */
+.spell-sec{padding:28px 0 0}
+.spell-box{
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;
+  background:linear-gradient(120deg,#edf4ff 0%,#ffffff 58%);
+  border:1px solid #d3e0f4;border-radius:14px;padding:18px 22px;
+  box-shadow:0 8px 24px rgba(29,99,216,.07);
+}
+.spell-lead{flex:1 1 220px;min-width:210px}
+.spell-kicker{display:block;color:var(--primary);font-weight:900;font-size:12px;letter-spacing:1.6px;margin-bottom:2px}
+.spell-title{margin:0;font-size:20px;font-weight:900;line-height:1.3;color:var(--ink)}
+.spell-sub{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+.spell-main{flex:1.5 1 400px;min-width:250px}
+.spell-form{display:flex;gap:8px}
+.spell-input{
+  flex:1;min-width:0;height:44px;padding:0 14px;font-size:16px;font-family:inherit;
+  color:var(--ink);background:#fff;border:1.5px solid #c6d5eb;border-radius:10px;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.spell-input::placeholder{color:#9aa8ba}
+.spell-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(29,99,216,.15)}
+.spell-btn{
+  flex:none;height:44px;padding:0 24px;border:none;border-radius:10px;cursor:pointer;
+  background:var(--primary);color:#fff;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:1px;
+  transition:background .15s,transform .05s;
+}
+.spell-btn:hover{background:var(--primary-dark)}
+.spell-btn:active{transform:translateY(1px)}
+.spell-result{display:none;margin-top:12px;padding:10px 14px;background:#fff;border:1px solid #dbe5f4;border-radius:10px}
+.spell-result.show{display:block}
+.spell-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.spell-word{font-size:24px;font-weight:900;color:var(--primary-dark);line-height:1.25;letter-spacing:.3px;border-radius:4px;padding:0 3px;transition:background .15s}
+.spell-word.speaking{background:#dbeafe}
+.spell-ipa{font-size:18px;color:var(--primary);font-family:Georgia,'Times New Roman',serif;line-height:1.3}
+.spell-badge{font-size:11.5px;color:var(--primary-dark);background:var(--primary-light);border-radius:999px;padding:1px 8px;align-self:center;line-height:1.5}
+.spell-acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.spell-act{
+  height:30px;padding:0 12px;border:1px solid #cfdcf0;border-radius:8px;background:#f7faff;
+  color:var(--primary-dark);font-size:12.5px;font-family:inherit;cursor:pointer;transition:background .15s,border-color .15s;
+}
+.spell-act:hover{background:var(--primary-light);border-color:#9db9e8}
+.spell-letters{margin-top:8px;font-size:14px;font-weight:700;color:var(--primary-dark);letter-spacing:2px}
+.spell-msg{margin-top:8px;font-size:13px;color:var(--muted)}
+.spell-msg.err{color:var(--err)}
+.spell-egs{margin-top:8px;font-size:12.5px;color:#8593a6}
+.spell-egs button{
+  border:none;background:transparent;padding:2px 6px;margin:0 1px;border-radius:6px;cursor:pointer;
+  color:var(--primary);font-family:inherit;font-size:12.5px;font-weight:700;
+}
+.spell-egs button:hover{background:var(--primary-light)}
+@media (max-width:640px){
+  .spell-box{padding:16px}
+  .spell-acts{margin-left:0;width:100%}
+  .spell-word{font-size:21px}
+  .spell-ipa{font-size:16px}
+}
+
+</style>
+</head>
+<body>
+    <span id="top"></span>
+    <nav id="sideTree" aria-label="章节目录">
+      <div class="st-head">
+        <span class="st-title">目录</span>
+        <button type="button" id="stCollapse" aria-label="收起目录" title="收起目录"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+      </div>
+      <ul id="stList"></ul>
+    </nav>
+    <button type="button" id="stOpen" aria-label="打开目录" title="打开目录"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>目录</button>
+
+<!-- ===================== 导航 ===================== -->
+<nav class="topnav">
+  <div class="wrap">
+    <a class="nav-brand" href="#top">零基础英语语法</a>
+    <div class="nav-links">
+      <div class="nav-item">
+        <a href="#sec-overview" class="nav-main">体系总览</a>
+        <div class="nav-drop"><a href="#sec-overview">整体框架</a></div>
+      </div>
+      <div class="nav-item">
+        <a href="#sec-words" class="nav-main">词性</a>
+        <div class="nav-drop">
+          <a href="#sec-nouns">名词</a>
+          <a href="#sec-pronouns">代词</a>
+          <a href="#sec-verbs">动词</a>
+          <a href="#sec-adjs">形容词</a>
+          <a href="#sec-adverbs">副词</a>
+          <a href="#sec-numerals">数词</a>
+          <a href="#sec-articles">冠词</a>
+          <a href="#sec-preps">介词</a>
+          <a href="#sec-conjs">连词</a>
+          <a href="#sec-interj">感叹词</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#sec-questions" class="nav-main">句法</a>
+        <div class="nav-drop">
+          <a href="#sec-questions">18 个疑问词</a>
+          <a href="#sec-components">8 种句子成分</a>
+          <a href="#sec-str-structures">8 大句型结构</a>
+          <a href="#sec-str-clauses">5 大从句</a>
+          <a href="#sec-str-types">4 大句子种类</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#sec-ten-16" class="nav-main">时态</a>
+        <div class="nav-drop">
+          <a href="#sec-ten-16">16 种结构</a>
+          <a href="#sec-ten-8">8 大速查</a>
+          <a href="#sec-ten-detail">逐时态详解</a>
+          <a href="#sec-passive">被动语态</a>
+          <a href="#sec-subjunctive">虚拟语气</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#sec-diffs" class="nav-main">英文小技巧</a>
+        <div class="nav-drop">
+          <a href="#diff-therebe">There be vs have</a>
+          <a href="#diff-someany">some vs any</a>
+          <a href="#diff-verb">谓语与非谓语</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#sec-tips" class="nav-main">必备技巧</a>
+        <div class="nav-drop">
+          <a href="#tip1">do/does/did</a>
+          <a href="#tip2">第三人称单数</a>
+          <a href="#tip3">名词复数</a>
+          <a href="#tip4">-ed 读音</a>
+          <a href="#tip5">情态动词</a>
+          <a href="#sec-tips">全部技巧</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">ENGLISH GRAMMAR · 课件版</span>
+    <h1>零基础英语语法大全</h1>
+    <p class="sub">基于你的英语语法笔记整理成册 · 点击任意英文单词即可听美式发音</p>
+    <div class="hero-stats">
+      <div class="stat"><b>26</b><span>个英文字母</span></div>
+      <div class="stat"><b>48</b><span>个美式音标</span></div>
+      <div class="stat"><b>10</b><span>大词性</span></div>
+      <div class="stat"><b>8</b><span>类代词</span></div>
+      <div class="stat"><b>18</b><span>个疑问词</span></div>
+      <div class="stat"><b>8</b><span>种句子成分</span></div>
+      <div class="stat"><b>8</b><span>大句型结构</span></div>
+      <div class="stat"><b>16</b><span>种时态</span></div>
+      <div class="stat"><b>30</b><span>个方位介词</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== 单词拼读 ===================== -->
+<section class="spell-sec" data-no-tts aria-label="单词拼读">
+  <div class="wrap">
+    <div class="spell-box">
+      <div class="spell-lead">
+        <span class="spell-kicker">WORD SPELLING</span>
+        <h2 class="spell-title">单词拼读</h2>
+        <p class="spell-sub">输入英文单词，点「拼读」听美式发音，同时显示音标。</p>
+      </div>
+      <div class="spell-main">
+        <form class="spell-form" id="spellForm" autocomplete="off" novalidate>
+          <input class="spell-input" id="spellInput" type="text" maxlength="40" placeholder="输入英文单词，例如 apple" aria-label="输入英文单词" autocapitalize="off" spellcheck="false">
+          <button class="spell-btn" id="spellBtn" type="submit">拼读</button>
+        </form>
+        <div class="spell-result" id="spellResult" aria-live="polite"></div>
+        <div class="spell-egs" id="spellEgs">试试：<button type="button" data-w="apple">apple</button><button type="button" data-w="beautiful">beautiful</button><button type="button" data-w="schedule">schedule</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 体系总览 ===================== -->
+<section class="sec" id="sec-overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">GRAMMAR MAP</span>
+      <h2 class="sec-title">语法体系总览</h2>
+      <p class="sec-sub">先看整体框架：语法分为「词法 · 句法 · 时态 · 英文小技巧」四大板块。点击图中任意节点，即可跳到对应章节。</p>
+      <div class="sec-head-line"></div>
+    </div>
+    <div class="chart-box">
+      <div id="grammarTree"></div>
+      <div class="chart-fallback" id="chartFallback">
+        <b>语法体系（文字版，可直接点击跳转）</b>
+        <ul>
+          <li><b>词法：</b><a href="#letters">26个字母</a> · <a href="#sec-ipa">48个音标</a> · <a href="#sec-poi">10大词性</a> · <a href="#sec-morph">词形变化速查</a> · <a href="#sec-nouns">名词</a> · <a href="#sec-pronouns">代词</a> · <a href="#sec-verbs">动词</a> · <a href="#sec-adjs">形容词</a> · <a href="#sec-adverbs">副词</a> · <a href="#sec-here-there">here/there 句型</a> · <a href="#sec-numerals">数词</a> · <a href="#sec-articles">冠词</a> · <a href="#sec-preps">介词</a> · <a href="#sec-conjs">连词</a></li>
+          <li><b>句法：</b><a href="#sec-questions">18个疑问词</a> · <a href="#sec-components">8种句子成分</a> · <a href="#sec-str-structures">8大句型结构</a> · <a href="#sec-str-clauses">5大从句</a> · <a href="#sec-str-types">4大句子种类</a></li>
+          <li><b>时态：</b><a href="#sec-ten-8">8大时态速查</a> · <a href="#sec-ten-detail">16种时态详解</a> · <a href="#sec-passive">被动语态</a> · <a href="#sec-subjunctive">虚拟语气</a></li>
+          <li><b>英文小技巧：</b><a href="#diff-therebe">There be vs have/has</a> · <a href="#diff-someany">some vs any</a> · <a href="#diff-verb">谓语动词与非谓语</a> · <a href="#sec-tips">必备技巧</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 01 字母与词性 ===================== -->
+<section class="sec" id="sec-words">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 01 · 基础</span>
+      <h2 class="sec-title">字母 · 音标 · 词性</h2>
+      <p class="sec-sub">先认识 26 个字母，再掌握 48 个美式音标（IPA），最后熟悉 10 大词性 —— 这是读懂一切句子的地基。</p>
+      <div class="sec-head-line"></div>
+    </div>
+
+    <h3 style="margin:26px 0 12px;font-size:17px;font-weight:700">1.1 英文字母（26 个）</h3>
+    <div class="letters" id="letters">
+      <div class="letter"><b>A</b><span>a</span></div>
+      <div class="letter"><b>B</b><span>b</span></div>
+      <div class="letter"><b>C</b><span>c</span></div>
+      <div class="letter"><b>D</b><span>d</span></div>
+      <div class="letter"><b>E</b><span>e</span></div>
+      <div class="letter"><b>F</b><span>f</span></div>
+      <div class="letter"><b>G</b><span>g</span></div>
+      <div class="letter"><b>H</b><span>h</span></div>
+      <div class="letter"><b>I</b><span>i</span></div>
+      <div class="letter"><b>J</b><span>j</span></div>
+      <div class="letter"><b>K</b><span>k</span></div>
+      <div class="letter"><b>L</b><span>l</span></div>
+      <div class="letter"><b>M</b><span>m</span></div>
+      <div class="letter"><b>N</b><span>n</span></div>
+      <div class="letter"><b>O</b><span>o</span></div>
+      <div class="letter"><b>P</b><span>p</span></div>
+      <div class="letter"><b>Q</b><span>q</span></div>
+      <div class="letter"><b>R</b><span>r</span></div>
+      <div class="letter"><b>S</b><span>s</span></div>
+      <div class="letter"><b>T</b><span>t</span></div>
+      <div class="letter"><b>U</b><span>u</span></div>
+      <div class="letter"><b>V</b><span>v</span></div>
+      <div class="letter"><b>W</b><span>w</span></div>
+      <div class="letter"><b>X</b><span>x</span></div>
+      <div class="letter"><b>Y</b><span>y</span></div>
+      <div class="letter"><b>Z</b><span>z</span></div>
+    </div>
+
+        <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-ipa">1.2 美式音标（IPA · 美音）</h3>
+    <div class="note-box" style="margin-top:0">
+      <b>美式音标共 48 个：</b>20 个元音（12 单元音 + 8 双元音）+ 28 个辅音。
+    </div>
+
+        <div class="ipa-blocks">
+      <div class="ipa-box">
+        <div class="ipa-box-title">元音（20 个）</div>
+        <div class="ipa-sub">
+          <div class="ipa-sub-title">单元音（12 个）</div>
+          <div class="ipa-ctg"><b>① 前元音（4 个）</b><span class="ipa-why2">舌位靠前，听感明亮</span></div>
+          <div class="ipa-chips">
+            <span class="ipa-card"><span class="sym ipa">/iː/</span><span class="cn">长</span></span>
+            <span class="ipa-card"><span class="sym ipa">/ɪ/</span><span class="cn">短</span></span>
+            <span class="ipa-card"><span class="sym ipa">/e/</span><span class="cn">短</span></span>
+            <span class="ipa-card"><span class="sym ipa">/æ/</span><span class="cn">梅花</span></span>
+          </div>
+          <div class="ipa-ctg"><b>② 中元音（3 个）</b><span class="ipa-why2">舌位居中，声音中性</span></div>
+          <div class="ipa-chips">
+            <span class="ipa-card"><span class="sym ipa">/ɜːr/</span><span class="cn">卷舌</span></span>
+            <span class="ipa-card"><span class="sym ipa">/ə/</span><span class="cn">弱</span></span>
+            <span class="ipa-card"><span class="sym ipa">/ʌ/</span><span class="cn">短</span></span>
+          </div>
+          <div class="ipa-ctg"><b>③ 后元音（5 个）</b><span class="ipa-why2">舌位靠后，低沉浑厚</span></div>
+          <div class="ipa-chips">
+            <span class="ipa-card"><span class="sym ipa">/ɑː/</span><span class="cn">长</span></span>
+            <span class="ipa-card"><span class="sym ipa">/ɑ/</span><span class="cn">短</span></span>
+            <span class="ipa-card"><span class="sym ipa">/ɔː/</span><span class="cn">长</span></span>
+            <span class="ipa-card"><span class="sym ipa">/ʊ/</span><span class="cn">短</span></span>
+            <span class="ipa-card"><span class="sym ipa">/uː/</span><span class="cn">长</span></span>
+          </div>
+        </div>
+        <div class="ipa-sub">
+          <div class="ipa-sub-title">双元音（8 个）</div>
+          <div class="ipa-ctg"><b>① 开合双元音（5 个）</b><span class="ipa-why2">口型由大开到合</span></div>
+          <div class="ipa-chips">
+            <span class="ipa-card"><span class="sym ipa">/eɪ/</span><span class="cn">开合</span></span>
+            <span class="ipa-card"><span class="sym ipa">/aɪ/</span><span class="cn">开合</span></span>
+            <span class="ipa-card"><span class="sym ipa">/ɔɪ/</span><span class="cn">开合</span></span>
+            <span class="ipa-card"><span class="sym ipa">/oʊ/</span><span class="cn">开合</span></span>
+            <span class="ipa-card"><span class="sym ipa">/aʊ/</span><span class="cn">开合</span></span>
+          </div>
+          <div class="ipa-ctg"><b>② 卷舌双元音（3 个）</b><span class="ipa-why2">收尾卷舌 /r/</span></div>
+          <div class="ipa-chips">
+            <span class="ipa-card"><span class="sym ipa">/ɪr/</span><span class="cn">卷舌</span></span>
+            <span class="ipa-card"><span class="sym ipa">/er/</span><span class="cn">卷舌</span></span>
+            <span class="ipa-card"><span class="sym ipa">/ʊr/</span><span class="cn">卷舌</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="ipa-box">
+        <div class="ipa-box-title">辅音（28 个）</div>
+          <div class="ipa-ctg"><b>① 爆破音（6 个）</b><span class="ipa-why2">气流阻塞后爆出，清浊配对</span></div>
+          <div class="ipa-chips">
+            <span class="ipa-card"><span class="sym ipa">/p/</span><span class="cn">清</span></span>
+            <span class="ipa-card"><span class="sym ipa">/b/</span><span class="cn">浊</span></span>
+            <span class="ipa-card"><span class="sym ipa">/t/</span><span class="cn">清</span></span>
+            <span class="ipa-card"><span class="sym ipa">/d/</span><span class="cn">浊</span></span>
+            <span class="ipa-card"><span class="sym ipa">/k/</span><span class="cn">清</span></span>
+            <span class="ipa-card"><span class="sym ipa">/g/</span><span class="cn">浊</span></span>
+          </div>
+          <div class="ipa-ctg"><b>② 摩擦音（9 个）</b><span class="ipa-why2">窄缝挤气摩擦成声</span></div>
+          <div class="ipa-chips">
+            <span class="ipa-card"><span class="sym ipa">/f/</span><span class="cn">清</span></span>
+            <span class="ipa-card"><span class="sym ipa">/v/</span><span class="cn">浊</span></span>
+            <span class="ipa-card"><span class="sym ipa">/θ/</span><span class="cn">清咬舌</span></span>
+            <span class="ipa-card"><span class="sym ipa">/ð/</span><span class="cn">浊咬舌</span></span>
+            <span class="ipa-card"><span class="sym ipa">/s/</span><span class="cn">清</span></span>
+            <span class="ipa-card"><span class="sym ipa">/z/</span><span class="cn">浊</span></span>
+            <span class="ipa-card"><span class="sym ipa">/ʃ/</span><span class="cn">清</span></span>
+            <span class="ipa-card"><span class="sym ipa">/ʒ/</span><span class="cn">浊</span></span>
+            <span class="ipa-card"><span class="sym ipa">/h/</span><span class="cn">清</span></span>
+          </div>
+          <div class="ipa-ctg"><b>③ 破擦音（2 个）</b><span class="ipa-why2">先爆破后摩擦连读</span></div>
+          <div class="ipa-chips">
+            <span class="ipa-card"><span class="sym ipa">/tʃ/</span><span class="cn">清</span></span>
+            <span class="ipa-card"><span class="sym ipa">/dʒ/</span><span class="cn">浊</span></span>
+          </div>
+          <div class="ipa-ctg"><b>④ 鼻音（3 个）</b><span class="ipa-why2">鼻腔出气，全是浊音</span></div>
+          <div class="ipa-chips">
+            <span class="ipa-card"><span class="sym ipa">/m/</span><span class="cn">浊</span></span>
+            <span class="ipa-card"><span class="sym ipa">/n/</span><span class="cn">浊</span></span>
+            <span class="ipa-card"><span class="sym ipa">/ŋ/</span><span class="cn">浊</span></span>
+          </div>
+          <div class="ipa-ctg"><b>⑤ 舌边音（1 个）</b><span class="ipa-why2">气流从舌侧流出</span></div>
+          <div class="ipa-chips">
+            <span class="ipa-card"><span class="sym ipa">/l/</span><span class="cn">浊</span></span>
+          </div>
+          <div class="ipa-ctg"><b>⑥ 半元音（3 个）</b><span class="ipa-why2">像元音的辅音</span></div>
+          <div class="ipa-chips">
+            <span class="ipa-card"><span class="sym ipa">/r/</span><span class="cn">浊</span></span>
+            <span class="ipa-card"><span class="sym ipa">/j/</span><span class="cn">浊</span></span>
+            <span class="ipa-card"><span class="sym ipa">/w/</span><span class="cn">浊</span></span>
+          </div>
+          <div class="ipa-ctg"><b>⑦ 辅音连缀（4 个）</b><span class="ipa-why2">两辅音快速连读</span></div>
+          <div class="ipa-chips">
+            <span class="ipa-card"><span class="sym ipa">/tr/</span><span class="cn">清+浊</span></span>
+            <span class="ipa-card"><span class="sym ipa">/dr/</span><span class="cn">浊</span></span>
+            <span class="ipa-card"><span class="sym ipa">/ts/</span><span class="cn">清</span></span>
+            <span class="ipa-card"><span class="sym ipa">/dz/</span><span class="cn">浊</span></span>
+          </div>
+      </div>
+    </div>
+
+<div class="note-box">
+      <b>清音和浊音怎么区分？</b>把手轻轻放在喉结上：发清音（/s/、/p/、/t/）声带不振动，发浊音（/z/、/b/、/d/）声带振动。清浊配对表：p-b · t-d · k-g · f-v · θ-ð · s-z · ʃ-ʒ · tʃ-dʒ；/m/ /n/ /ŋ/ /l/ /r/ /j/ /w/ 全是浊音。<br>
+      <b>美式发音小贴士：</b>① 美音没有 /ɒ/ 这个音，hot、dog 读 /ɑ/（hot → /hɑt/）；② 美音中字母 r 在元音后一定发音并卷舌（car → /kɑːr/，bird → /bɜːr/）；③ go 读 /oʊ/，near、hair、tour 分别读 /ɪr/、/er/、/ʊr/；④ 非重读音节常读 /ə/（about, teacher）。
+    </div>
+
+<h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-poi">1.3 十大词性（按学习顺序排列）</h3>
+    <div class="grid g5">
+      <div class="card">
+        <div class="card-title">① 名词 <span class="en">noun / n.</span></div>
+        <div class="mean">表示人、事物、地点或抽象概念的名称</div>
+        <div class="ex"><b>book</b>, student, China</div>
+      </div>
+      <div class="card">
+        <div class="card-title">② 代词 <span class="en">pronoun / pron.</span></div>
+        <div class="mean">代替名词或名词短语</div>
+        <div class="ex"><b>I</b>, he, they, this</div>
+      </div>
+      <div class="card">
+        <div class="card-title">③ 动词 <span class="en">verb / v.</span></div>
+        <div class="mean">表示动作、状态或存在</div>
+        <div class="ex"><b>run</b>, is, have</div>
+      </div>
+      <div class="card">
+        <div class="card-title">④ 形容词 <span class="en">adjective / adj.</span></div>
+        <div class="mean">修饰名词，表示特征或性质</div>
+        <div class="ex"><b>big</b>, happy, beautiful</div>
+      </div>
+      <div class="card">
+        <div class="card-title">⑤ 副词 <span class="en">adverb / adv.</span></div>
+        <div class="mean">修饰动词、形容词、副词或整个句子</div>
+        <div class="ex"><b>quickly</b>, very, always</div>
+      </div>
+      <div class="card">
+        <div class="card-title">⑥ 数词 <span class="en">numeral / num.</span></div>
+        <div class="mean">表示数量或顺序</div>
+        <div class="ex"><b>one</b>, second, twenty</div>
+      </div>
+      <div class="card">
+        <div class="card-title">⑦ 冠词 <span class="en">article / art.</span></div>
+        <div class="mean">用在名词前，帮助说明名词</div>
+        <div class="ex"><b>a</b>, an, the</div>
+      </div>
+      <div class="card">
+        <div class="card-title">⑧ 介词 <span class="en">preposition / prep.</span></div>
+        <div class="mean">表示名词/代词与句中其他词的关系</div>
+        <div class="ex"><b>in</b>, on, under</div>
+      </div>
+      <div class="card">
+        <div class="card-title">⑨ 连词 <span class="en">conjunction / conj.</span></div>
+        <div class="mean">连接词、短语或句子</div>
+        <div class="ex"><b>and</b>, but, because</div>
+      </div>
+      <div class="card">
+        <div class="card-title">⑩ 感叹词 <span class="en">interjection / int.</span></div>
+        <div class="mean">表示强烈的感情或反应</div>
+        <div class="ex"><b>oh!</b>, wow!, hello!</div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <b>词性小贴士（来自你的笔记）</b><br>
+      ① 形容词在汉语里常带「的」（red 红的），副词常带「地」（slowly 慢慢地）；② be 动词（am/is/are）表示状态，叫作<b>系动词</b>；can / may / must 是<b>情态动词</b>；do 是<b>助动词</b>；③ 冠词 a / an / the 像「名词的帽子」，只能放在名词前面 —— 中文里没有冠词这个概念。
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-morph">1.4 常见词形变化速查（变形总表）</h3>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col style="width:20%"><col style="width:36%"><col style="width:44%"></colgroup>
+        <thead><tr><th>变化类型</th><th>规则与例子</th><th>为什么 / 备注</th></tr></thead>
+        <tbody>
+          <tr><td>名词复数</td><td class="en">一般 +s（books）；-s/-x/-ch/-sh +es（boxes）；辅音+y → -ies（cities）；f/fe → -ves（leaves）；不规则（children, men）</td><td>详见 2.3；-es 是为了读出声尾 /ɪz/</td></tr>
+          <tr><td>动词第三人称单数</td><td class="en">一般 +s（likes）；-s/-x/-ch/-sh +es（watches）；辅音+y → -ies（studies）</td><td>主语 he / she / it 时，谓语要呼应（主谓一致）</td></tr>
+          <tr><td>过去式 / 过去分词</td><td class="en">一般 +ed（liked）；辅音+y → -ied（studied）；重读闭音节双写 +ed（stopped）；不规则（went, had, done）</td><td>详见 4.6；双写是为了保住短元音</td></tr>
+          <tr><td>现在分词 -ing</td><td class="en">一般 +ing（going）；去 e +ing（liking）；重读闭音节双写（stopping）；ie → y（lying）</td><td>详见 4.6；去掉不发音的 e 更顺口</td></tr>
+          <tr><td>形容词比较级 / 最高级</td><td class="en">单音节 +er/+est（taller）；辅音+y → -ier（happier）；双写（bigger）；多音节 more/most；不规则（better/best）</td><td>详见 5.2；长词用 more / most 更好读</td></tr>
+          <tr><td>副词 -ly</td><td class="en">一般 +ly（quickly）；辅音+y → -ily（happily）；-le 去 e +y（gently）；不规则（fast, well）</td><td>详见 6.4；-ly 把「性质」变成「方式」</td></tr>
+          <tr><td>词性转换（后缀）</td><td class="en">动词 → 名词：-tion/-ment（act→action, move→movement）；形容词 → 名词：-ness（happy→happiness）；名词 → 形容词：-ful/-ous（care→careful, danger→dangerous）；形容词 → 副词：-ly（quick→quickly）</td><td>后缀决定词性：看到这些尾巴，就能判断它是什么词</td></tr>
+          <tr><td>前缀（改变词义方向）</td><td class="en">un-/im-/in- 表否定（happy→unhappy, possible→impossible）；re- 表重新（do→redo）；mis- 表错（understand→misunderstand）</td><td>前缀改变词义，不改变词性</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box"><b>为什么词形变化值得单独记？</b>英语的变形大致为两类目的：一是<b>读音顺畅</b>（-es 发 /ɪz/、双写保短音、y 变 i 都是为了让词尾好读）；二是<b>标记语法功能</b>（-s 标记三单、-ed 标记过去、-ly 标记副词、后缀标记词性）。把常见变形当「公式」记，拼写和词性判断都会快很多——这也是为什么每次看到 -tion / -ment 就能猜是名词、看到 -ly 就知道是副词。</div>
+
+  </div>
+</section>
+
+<!-- ===================== 02 名词 ===================== -->
+<section class="sec alt" id="sec-nouns">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 02 · 名词</span>
+      <h2 class="sec-title">名词：可数与不可数</h2>
+      <p class="sec-sub">学名词先分清「可数」还是「不可数」——它决定你用哪个冠词、动词用单数还是复数、能不能加 -s。</p>
+      <div class="sec-head-line"></div>
+    </div>
+
+    <h3 style="margin:0 0 12px;font-size:17px;font-weight:700">2.1 可数名词 vs 不可数名词</h3>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title">可数名词：能一个个数</div>
+        <div class="ex">
+          a <b>book</b> · two <b>books</b> · an <b>apple</b> · three <b>apples</b><br>
+          有单数和复数；单数前要 a / an / the；用 many / few 修饰。
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">不可数名词：不能数个数</div>
+        <div class="ex">
+          <b>water</b> · <b>milk</b> · <b>money</b> · <b>news</b> · <b>information</b> · <b>advice</b> · <b>homework</b> · <b>bread</b> · <b>rice</b> · <b>weather</b> · <b>knowledge</b><br>
+          没有复数、不加 a / an；用 some / much / little 修饰；谓语用单数。
+        </div>
+      </div>
+    </div>
+    <div class="note-box">
+      <b>为什么有的名词不可数？</b>可数名词代表「边界清晰、能一个个数出来」的事物（一本书就是一本）；不可数名词代表「没有清晰边界、通常作为整体存在」的事物——水无法数"几个水"，只能数"几杯水"。要数不可数名词，用「量词 + of」：a <b>piece</b> of paper 一张纸 · a <b>glass</b> of water 一杯水 · a <b>piece</b> of news 一条新闻 · a <b>cup</b> of tea 一杯茶。
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">2.2 天生单数、天生复数</h3>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title">天生单数（永远是单数）</div>
+        <div class="ex">
+          <b>news</b> 新闻 · <b>mathematics / physics</b> 学科 · <b>money</b> 钱 · <b>information</b> 信息<br>
+          The news <b>is</b> interesting.（形似复数，实为单数）
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">天生复数（永远是复数）</div>
+        <div class="ex">
+          <b>trousers</b> 裤子 · <b>glasses</b> 眼镜 · <b>scissors</b> 剪刀 · <b>shorts</b> 短裤 · <b>clothes</b> 衣服 · <b>people</b> 人们 · <b>police</b> 警察<br>
+          These trousers <b>are</b> new.（永远用复数谓语）
+        </div>
+      </div>
+    </div>
+    <div class="note-box">
+      <b>为什么？</b>① news 以 -s 结尾，但它本身是不可数概念（"消息"无法数条数）；mathematics、physics 虽是复数形式，但作为「一门学科」整体看待，谓语用单数。② trousers / glasses / scissors 由<b>两个对称部分</b>组成——两条裤腿、两个镜片、两片刀刃，所以天生用复数；即使是一件，也用 they 指代（My glasses <b>are</b> on the desk.）。③ people（人们）本身就是复数集合概念，单数"一个人"要说 a person。
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">2.3 名词复数：规则 + 为什么</h3>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col style="width:24%"><col style="width:36%"><col style="width:40%"></colgroup>
+        <thead><tr><th>规则</th><th>举例</th><th>为什么</th></tr></thead>
+        <tbody>
+          <tr><td>一般直接加 -s</td><td class="en">book → books, dog → dogs</td><td>多数名词加 -s 表复数，读起来最省力</td></tr>
+          <tr><td>以 -s / -x / -ch / -sh 结尾加 -es</td><td class="en">box → boxes, watch → watches, bus → buses</td><td>这些结尾不加 -e 就读不出 /ɪz/，会吞音</td></tr>
+          <tr><td>辅音字母 + y → 变 y 为 i 加 -es</td><td class="en">city → cities, baby → babies</td><td>y 前是辅音时，y 变 i 再加 -es 更顺口</td></tr>
+          <tr><td>以 -f / -fe 结尾 → 变 -ves</td><td class="en">leaf → leaves, knife → knives</td><td>历史遗留的读音变化，需记忆（roof → roofs 例外）</td></tr>
+          <tr><td>以 -o 结尾：部分加 -s，部分加 -es</td><td class="en">photo → photos, piano → pianos；tomato → tomatoes, potato → potatoes</td><td>无统一规则，靠记忆（口诀：两人两菜加 -es）</td></tr>
+          <tr><td>不规则变化</td><td class="en">man → men, child → children, foot → feet, tooth → teeth, mouse → mice</td><td>古英语遗留的旧形式，只能背</td></tr>
+          <tr><td>单复数同形</td><td class="en">sheep → sheep, fish → fish, deer → deer, Chinese → Chinese</td><td>这些词自古单复数同形，靠语境判断</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 代词 ===================== -->
+<section class="sec alt" id="sec-pronouns">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 03 · 代词</span>
+      <h2 class="sec-title">代词：8 组人称代词 + 8 类代词</h2>
+      <p class="sec-sub">人称代词有主格 / 宾格、形容词性 / 名词性物主代词四种形式，务必记牢对应关系。</p>
+      <div class="sec-head-line"></div>
+    </div>
+
+    <h3 style="margin:0 0 12px;font-size:17px;font-weight:700" id="sec-pronouns-table">3.1 人称代词一览表</h3>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup>
+          <col style="width:12%"><col style="width:16%"><col style="width:16%"><col style="width:24%"><col style="width:24%"><col style="width:8%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>人称代词</th><th>主格</th><th>宾格</th><th>形容词性物主代词</th><th>名词性物主代词</th><th>汉语</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>① 我</td><td class="en">I</td><td class="en">me</td><td class="en">my</td><td class="en">mine</td><td>我</td></tr>
+          <tr><td>② 你</td><td class="en">you</td><td class="en">you</td><td class="en">your</td><td class="en">yours</td><td>你</td></tr>
+          <tr><td>③ 她</td><td class="en">she</td><td class="en">her</td><td class="en">her</td><td class="en">hers</td><td>她</td></tr>
+          <tr><td>④ 他</td><td class="en">he</td><td class="en">him</td><td class="en">his</td><td class="en">his</td><td>他</td></tr>
+          <tr><td>⑤ 我们</td><td class="en">we</td><td class="en">us</td><td class="en">our</td><td class="en">ours</td><td>我们</td></tr>
+          <tr><td>⑥ 他们</td><td class="en">they</td><td class="en">them</td><td class="en">their</td><td class="en">theirs</td><td>他们</td></tr>
+          <tr><td>⑦ 它</td><td class="en">it</td><td class="en">it</td><td class="en">its</td><td class="en">its</td><td>它</td></tr>
+          <tr><td>⑧ 你们</td><td class="en">you</td><td class="en">you</td><td class="en">your</td><td class="en">yours</td><td>你们</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box">
+      <b>物主代词口诀：</b>形容词性物主代词后面<b>必须跟名词</b>（my book）；名词性物主代词<b>独立使用、后面不加名词</b>（This book is mine.）。
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-pronouns-types">3.2 代词的 8 大分类详解（每类都有例句）</h3>
+
+    <h4 style="margin:18px 0 10px;font-size:15.5px;font-weight:700">① 人称代词：表示「谁」</h4>
+    <div class="card">
+      <div style="font-size:14px;line-height:1.8">
+        <b>主格</b>作主语：<b class="en">I</b> like tea. ｜ <b>宾格</b>作动词/介词宾语：Help <b class="en">me</b>. ｜ <b>形容词性物主代词</b>后必接名词：<b class="en">my</b> book ｜ <b>名词性物主代词</b>独立使用：This book is <b class="en">mine</b>.
+      </div>
+      <div class="ex" style="margin-top:8px"><b>She</b> loves <b>me</b>, and <b>I</b> love <b>her</b>. 她爱我，我也爱她。</div>
+      <div class="note-box" style="margin-top:10px"><b>小知识：</b>完整 8 组人称代词的 4 种形式见上方 3.1 一览表。</div>
+    </div>
+
+    <h4 style="margin:18px 0 10px;font-size:15.5px;font-weight:700">② 物主代词：表示「所有」</h4>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col style="width:26%"><col style="width:25%"><col style="width:24%"><col style="width:25%"></colgroup>
+        <thead><tr><th>类别</th><th>第一人称</th><th>第二人称</th><th>第三人称</th></tr></thead>
+        <tbody>
+          <tr><td>形容词性（后接名词）</td><td class="en">my / our</td><td class="en">your</td><td class="en">his / her / its / their</td></tr>
+          <tr><td>名词性（独立使用）</td><td class="en">mine / ours</td><td class="en">yours</td><td class="en">his / hers / its / theirs</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ex" style="margin-top:10px">This is <b>my</b> pen. → This pen is <b>mine</b>. 名词性物主代词后面不能再接名词。</div>
+
+    <h4 style="margin:18px 0 10px;font-size:15.5px;font-weight:700">③ 反身代词：表示「自己」</h4>
+    <div class="card">
+      <div style="font-size:14px;line-height:1.8">
+        单数：<b class="en">myself, yourself, himself, herself, itself</b> ｜ 复数：<b class="en">ourselves, yourselves, themselves</b>
+      </div>
+      <div class="ex" style="margin-top:8px">
+        作宾语：I hurt <b>myself</b>. 我伤了自己。<br>
+        作同位语（强调）：I did it <b>myself</b>. 这是我亲手做的。<br>
+        by oneself = alone：She lives by <b>herself</b>. 她独自生活。
+      </div>
+    </div>
+
+    <h4 style="margin:18px 0 10px;font-size:15.5px;font-weight:700">④ 不定代词：指不特定的人或事物</h4>
+    <div class="card">
+      <div style="font-size:14px;line-height:1.8">
+        <b>some / any / no / every 家族：</b>somebody, anybody, nobody, everybody ｜ someone, anyone, no one, everyone ｜ something, anything, nothing, everything<br>
+        <b>数量不定代词：</b>one, some, any, all, both, either, neither, each, many, much, few, little, another, other(s)
+      </div>
+      <div class="ex" style="margin-top:8px">
+        <b>Someone</b> is knocking at the door. 有人在敲门。<br>
+        I have <b>nothing</b> to say. 我没什么可说的。<br>
+        <b>Both</b> of them are students. 他们俩都是学生。<br>
+        <b>Neither</b> answer is right. 两个答案都不对。
+      </div>
+      <div class="note-box" style="margin-top:10px"><b>要点：</b>some 用于肯定句，any 用于否定/疑问句；many + 可数复数，much + 不可数；both = 两者都，either = 两者之一，neither = 两者都不。</div>
+    </div>
+
+    <h4 style="margin:18px 0 10px;font-size:15.5px;font-weight:700">⑤ 关系代词：引导定语从句</h4>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col style="width:16%"><col style="width:26%"><col style="width:58%"></colgroup>
+        <thead><tr><th>关系代词</th><th>指代</th><th>例句</th></tr></thead>
+        <tbody>
+          <tr><td class="en">who</td><td>人（主语）</td><td class="en">The man <b>who</b> helped me is my teacher.</td></tr>
+          <tr><td class="en">whom</td><td>人（宾语）</td><td class="en">The girl <b>whom</b> you met is my sister.</td></tr>
+          <tr><td class="en">whose</td><td>人/物的「谁的」</td><td class="en">The boy <b>whose</b> mother is a doctor works hard.</td></tr>
+          <tr><td class="en">that</td><td>人 / 物</td><td class="en">This is the book <b>that</b> I like.</td></tr>
+          <tr><td class="en">which</td><td>物</td><td class="en">The house <b>which</b> stands there is new.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 style="margin:18px 0 10px;font-size:15.5px;font-weight:700">⑥ 指示代词：指示人或事物</h4>
+    <div class="card">
+      <div style="font-size:14px;line-height:1.8">
+        近指：<b class="en">this</b>（这个）/ <b class="en">these</b>（这些） ｜ 远指：<b class="en">that</b>（那个）/ <b class="en">those</b>（那些）
+      </div>
+      <div class="ex" style="margin-top:8px">
+        <b>This</b> is my pen. 这是我的钢笔。<br>
+        <b>Those</b> are my classmates. 那些是我的同学。<br>
+        that / those 可代替上文名词避免重复：The weather in Beijing is colder than <b>that</b> in Tianjin.
+      </div>
+    </div>
+
+    <h4 style="margin:18px 0 10px;font-size:15.5px;font-weight:700">⑦ 相互代词：表示「相互」</h4>
+    <div class="card">
+      <div style="font-size:14px;line-height:1.8"><b class="en">each other</b>（两者之间）｜ <b class="en">one another</b>（三者或以上）</div>
+      <div class="ex" style="margin-top:8px">
+        They help <b>each other</b>. 他们互相帮助。<br>
+        The students support <b>one another</b>. 学生们互相支持。
+      </div>
+    </div>
+
+    <h4 style="margin:18px 0 10px;font-size:15.5px;font-weight:700">⑧ 疑问代词：引导特殊疑问句</h4>
+    <div class="card">
+      <div style="font-size:14px;line-height:1.8"><b class="en">who</b>（谁·主格）、<b class="en">whom</b>（谁·宾格）、<b class="en">whose</b>（谁的）、<b class="en">what</b>（什么）、<b class="en">which</b>（哪个）</div>
+      <div class="ex" style="margin-top:8px">
+        <b>Who</b> is that girl? 那个女孩是谁？<br>
+        <b>Whose</b> book is this? 这是谁的书？<br>
+        <b>What</b> do you want? 你想要什么？<br>
+        <b>Which</b> one do you like? 你喜欢哪一个？
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== 04 动词 ===================== -->
+<section class="sec" id="sec-verbs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 04 · 动词</span>
+      <h2 class="sec-title">动词：实义动词 · 系动词 · 助动词 · 情态动词 · be动词</h2>
+      <p class="sec-sub">一个句子必须有谓语动词。先分清动词的四个家族，再掌握五种形式的变化规则；be 动词是最特殊也最常用的一个，单独重点讲。</p>
+      <div class="sec-head-line"></div>
+    </div>
+
+    <h3 style="margin:0 0 12px;font-size:17px;font-weight:700" id="sec-verbs-family">4.1 动词的四大家族</h3>
+    <div class="grid g2">
+      <div class="card"><div class="card-title">① 实义动词（行为动词）</div><div class="ex">有具体动作或状态意义，能独立作谓语：<b>run, eat, like, play, have, study</b></div></div>
+      <div class="card"><div class="card-title">② 系动词（连系动词）</div><div class="ex">连接主语和表语：<b>be, look, feel, smell, sound, taste, become, get, turn, keep, stay</b></div></div>
+      <div class="card"><div class="card-title">③ 助动词</div><div class="ex">帮助构成时态、疑问、否定，本身无语义：<b>be, do, have, will</b></div></div>
+      <div class="card"><div class="card-title">④ 情态动词</div><div class="ex">表能力、许可、义务、推测，后接动词原形：<b>can, may, must, should, would, could, might</b></div></div>
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">4.2 实义动词：及物 vs 不及物</h3>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title">及物动词 vt.：后直接接宾语</div>
+        <div class="ex">动作有承受者：I <b>like</b> music. · She <b>reads</b> books.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">不及物动词 vi.：不能直接接宾语</div>
+        <div class="ex">动作无承受者，要接对象需加介词：He <b>listens to</b> music. · I <b>look at</b> the picture.<br>
+        <span class="err">✗</span> I listen music. → <span class="ok">✓</span> I listen <b>to</b> music.</div>
+      </div>
+    </div>
+    <div class="note-box"><b>为什么？</b>及物动词的动作「落在」宾语上（喜欢→喜欢的对象）；不及物动词的动作只涉及主语本身，若想引出对象，就用介词把对象"引进来"（listen to music = 听（对象）音乐）。判断法：试着把宾语直接放在动词后，读得通就是及物动词；读不通就需要介词。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">4.3 系动词：后接形容词（表语）</h3>
+    <div class="grid g2">
+      <div class="card"><div class="card-title">感官系动词</div><div class="ex"><b>look</b> 看起来 · <b>feel</b> 感觉 · <b>smell</b> 闻起来 · <b>sound</b> 听起来 · <b>taste</b> 尝起来<br>The flowers <b>smell</b> good.</div></div>
+      <div class="card"><div class="card-title">变化 / 保持系动词</div><div class="ex"><b>become, get, turn</b> 变得 · <b>keep, stay</b> 保持<br>The weather <b>gets</b> cold in winter.</div></div>
+    </div>
+    <div class="note-box"><b>为什么系动词后接形容词，而不接副词？</b>系动词的职责是「连接主语和表语」，表语描述主语是什么样（用形容词）；副词修饰的是动作本身，而系动词几乎不表达动作。所以 The food tastes <b>good</b>（食物尝起来好），不说 tastes well。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">4.4 助动词：do / does / did 的使命</h3>
+    <div class="card">
+      <div class="ex">
+        <b>否定句</b>：I <b>don&#39;t</b> like tea. · She <b>doesn&#39;t</b> like tea.（does 出现后 like 还原原形）<br>
+        <b>疑问句</b>：<b>Do</b> you like tea? · <b>Does</b> he like tea? · <b>Did</b> you go yesterday?<br>
+        <b>强调</b>：I <b>do</b> like it. 我确实喜欢。
+      </div>
+    </div>
+    <div class="note-box"><b>为什么需要助动词？</b>英语变否定、变疑问不能像中文直接加"不 / 吗"——实义动词自己不能倒装，所以要请出助动词 do 来承担否定 / 疑问的语法功能；此时时态信息（三单 -s、过去式 -ed）全部转移到助动词上，后面的实义动词必须用<b>原形</b>。这就是 Does she <b>like</b>（不是 likes）、Did he <b>go</b>（不是 went）的原因。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">4.5 情态动词：能力 · 许可 · 义务 · 推测</h3>
+    <div class="grid g2">
+      <div class="card"><div class="card-title">能力 can / could</div><div class="ex">I <b>can</b> swim. 我会游泳。<br>I <b>could</b> swim when I was five.</div></div>
+      <div class="card"><div class="card-title">许可 may / can</div><div class="ex"><b>May</b> I come in? 我可以进来吗？</div></div>
+      <div class="card"><div class="card-title">义务 must / should</div><div class="ex">You <b>must</b> finish it. 你必须完成。<br>You <b>should</b> go to bed early.</div></div>
+      <div class="card"><div class="card-title">推测 must / may / might / can&#39;t</div><div class="ex">He <b>must</b> be at home. 他一定在家。<br>It <b>can&#39;t</b> be true. 不可能是真的。</div></div>
+    </div>
+    <div class="note-box"><b>为什么情态动词后接动词原形？</b>情态动词本身已经承载了时态与情态意义（can 现在、could 过去），后面的动词只需给出"动作内容"，不需要再变化——所以 must go、can play 永远用原形。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">4.6 动词的五种形式与变化规则</h3>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col style="width:20%"><col style="width:38%"><col style="width:42%"></colgroup>
+        <thead><tr><th>形式</th><th>变化规则（举例）</th><th>何时使用</th></tr></thead>
+        <tbody>
+          <tr><td>原形</td><td class="en">go, like, have</td><td>一般现在时（非三单）、情态动词后、to do 后</td></tr>
+          <tr><td>第三人称单数</td><td class="en">go → goes, like → likes, watch → watches, study → studies</td><td>一般现在时，主语是 he / she / it</td></tr>
+          <tr><td>过去式</td><td class="en">like → liked, stop → stopped, study → studied；不规则 go → went, have → had, do → did</td><td>一般过去时</td></tr>
+          <tr><td>过去分词</td><td class="en">like → liked, go → gone, do → done</td><td>完成时（have done）、被动语态（be done）</td></tr>
+          <tr><td>现在分词 -ing</td><td class="en">go → going, like → liking, stop → stopping, study → studying, lie → lying</td><td>进行时（be doing）、doing 非谓语</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box"><b>为什么双写字母再加 -ed / -ing（stop → stopping）？</b>stop 是「重读闭音节」（一个元音 + 一个辅音结尾，且重读）。如果不双写，stop 的 o 会被读成 /oʊ/（像 stope）。双写 p 保住了短音 /ɑ/，读音才不变。同理：plan → planning, big → bigger。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">4.7 动词用法技巧</h3>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title">doing vs to do：意思可能完全不同</div>
+        <div class="ex">
+          remember <b>doing</b> 记得做过 vs remember <b>to do</b> 记得要去做<br>
+          stop <b>doing</b> 停止做 vs stop <b>to do</b> 停下来去做<br>
+          I remember <b>locking</b> the door.（记得锁过了）<br>
+          Remember <b>to lock</b> the door.（记得去锁门）
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">感官动词：see / watch / hear sb + do 或 doing</div>
+        <div class="ex">
+          I saw him <b>cross</b> the road.（看见全过程）<br>
+          I saw him <b>crossing</b> the road.（看见正在过）
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">使役动词：make / let / have sb + do（原形）</div>
+        <div class="ex">
+          The teacher <b>made</b> us <b>clean</b> the room.<br>
+          <b>Let</b> me <b>help</b> you. · I will <b>have</b> him <b>come</b>.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">双宾语动词：give sb sth = give sth to sb</div>
+        <div class="ex">
+          He <b>gave</b> me a book. = He gave a book <b>to</b> me.<br>
+          同类：send, show, tell, bring, buy, lend
+        </div>
+      </div>
+    </div>
+    <div class="note-box"><b>为什么 doing 和 to do 意思会不同？</b>-ing 形式把动作当作「已经存在 / 正在经历」的体验（remember doing = 记忆里有一段经历）；to do 指向「还未发生的目的或打算」（remember to do = 别忘了未来的动作）。这是英语用非谓语区分「已发生」与「未发生」的经典手法。</div>
+
+    <div class="note-box" style="margin-top:10px">
+      <b>be 动词口诀：</b>我（I）用 <b>am</b>，你（you）用 <b>are</b>，is 连着他（he）她（she）它（it）；<b>单数 is，复数 are</b>。
+      <span style="display:block;margin-top:6px;color:#7a5b1e">I am 我是 · you are 你是 · we are 我们是 · they are 他们是 · she/he/it is 她/他/它是</span>
+    </div>
+
+    <h3 style="margin:26px 0 12px;font-size:17px;font-weight:700" id="sec-be-forms">4.8 be 动词的八种形式</h3>
+    <div class="grid g4">
+      <div class="card"><div class="card-title">原形</div><div class="ex en">be</div></div>
+      <div class="card"><div class="card-title">单数</div><div class="ex en">am / is</div></div>
+      <div class="card"><div class="card-title">复数</div><div class="ex en">are</div></div>
+      <div class="card"><div class="card-title">现在分词</div><div class="ex en">being</div></div>
+      <div class="card"><div class="card-title">过去式</div><div class="ex en">was / were</div></div>
+      <div class="card"><div class="card-title">过去分词</div><div class="ex en">been</div></div>
+      <div class="card"><div class="card-title">不定式</div><div class="ex en">to be</div></div>
+      <div class="card"><div class="card-title">动名词</div><div class="ex en">being</div></div>
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-be-table">4.9 人称与 be 动词搭配（一般现在时）</h3>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup>
+          <col style="width:14%"><col style="width:10%"><col style="width:22%"><col style="width:22%"><col style="width:32%">
+        </colgroup>
+        <thead>
+          <tr><th>人称</th><th>数</th><th>主格</th><th>be 动词</th><th>缩写形式</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>第一人称</td><td>单数</td><td class="en">I（我）</td><td class="en">am</td><td class="en">I&#39;m</td></tr>
+          <tr><td>第一人称</td><td>复数</td><td class="en">we（我们）</td><td class="en">are</td><td class="en">we&#39;re</td></tr>
+          <tr><td>第二人称</td><td>单/复数</td><td class="en">you（你/你们）</td><td class="en">are</td><td class="en">you&#39;re</td></tr>
+          <tr><td rowspan="3">第三人称</td><td rowspan="3">单数</td><td class="en">he（他）</td><td class="en">is</td><td class="en">he&#39;s</td></tr>
+          <tr><td class="en">she（她）</td><td class="en">is</td><td class="en">she&#39;s</td></tr>
+          <tr><td class="en">it（它）</td><td class="en">is</td><td class="en">it&#39;s</td></tr>
+          <tr><td>第三人称</td><td>复数</td><td class="en">they（他们）</td><td class="en">are</td><td class="en">they&#39;re</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-be-structure">4.10 be 动词的句式结构</h3>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title">肯定句</div>
+        <div class="ex">主语 + be + 其他</div>
+        <div class="ex">She <b>is a teacher</b>. <span class="cn">她是一位老师。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">否定句</div>
+        <div class="ex">主语 + be + not + 其他</div>
+        <div class="ex">She <b>is not (isn&#39;t)</b> a teacher. <span class="cn">她不是老师。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">一般疑问句</div>
+        <div class="ex">be + 主语 + 其他？</div>
+        <div class="ex"><b>Is she a teacher?</b> <span class="cn">她是老师吗？</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">肯定 / 否定回答</div>
+        <div class="ex">Yes, 主语 + be. / No, 主语 + be + not.</div>
+        <div class="ex"><b>Yes, she is.</b> / <b>No, she isn&#39;t.</b></div>
+      </div>
+    </div>
+    <div class="note-box">
+      <b>否定形式的缩写：</b>is not = <b>isn&#39;t</b>，are not = <b>aren&#39;t</b>；☆ <b>am not 没有缩写形式</b>（不能说 amn&#39;t）。
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-be-tenses">4.11 be 动词的时态变化</h3>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup>
+          <col style="width:14%"><col style="width:21%"><col style="width:21%"><col style="width:22%"><col style="width:22%">
+        </colgroup>
+        <thead>
+          <tr><th>人称</th><th>一般现在时（是）</th><th>一般过去时（以前是）</th><th>一般将来时（将要是）</th><th>现在完成时（已经是）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="en">He / She / It</td><td class="en">is</td><td class="en">was</td><td class="en">will be</td><td class="en">has been</td></tr>
+          <tr><td class="en">I</td><td class="en">am</td><td class="en">was</td><td class="en">will be</td><td class="en">have been</td></tr>
+          <tr><td class="en">You / We / They</td><td class="en">are</td><td class="en">were</td><td class="en">will be</td><td class="en">have been</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div style="font-size:14px">
+        ① 一般现在时：He <b class="en">is</b> a teacher. 他是老师。<br>
+        ② 一般过去时：He <b class="en">was</b> a teacher before. 他以前是老师。<br>
+        ③ 一般将来时：He <b class="en">will be</b> a teacher. 他将会是一名老师。<br>
+        ④ 现在完成时：He <b class="en">has been</b> a teacher for ten years. 他当老师已经十年了。
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-be-uses">4.12 be 动词的 6 大必考用法</h3>
+    <div class="grid g3">
+      <div class="card">
+        <div class="card-title">be + 名词 <span class="en" style="font-weight:400;font-size:13px">是什么</span></div>
+        <div class="ex">She <b>is a teacher</b>.<br><span class="cn">她是一名老师。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">be + 形容词 <span class="en" style="font-weight:400;font-size:13px">是怎样的</span></div>
+        <div class="ex">The apple <b>is red</b>.<br><span class="cn">这个苹果是红色的。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">be + 介词短语 <span class="en" style="font-weight:400;font-size:13px">在哪里</span></div>
+        <div class="ex">They <b>are in the park</b>.<br><span class="cn">他们在公园里。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">be + doing <span class="en" style="font-weight:400;font-size:13px">正在做</span></div>
+        <div class="ex">The girl <b>is dancing</b>.<br><span class="cn">这个女孩在跳舞。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">be + done <span class="en" style="font-weight:400;font-size:13px">被怎么样</span></div>
+        <div class="ex">The book <b>is written by her</b>.<br><span class="cn">这本书是她写的。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">be + to do <span class="en" style="font-weight:400;font-size:13px">将要做</span></div>
+        <div class="ex">She <b>is to visit her friend</b>.<br><span class="cn">她将要拜访她的朋友。</span></div>
+      </div>
+    </div>
+    <h3 style="margin:34px 0 12px;font-size:17px;font-weight:700" id="sec-nonfinite">4.13 非谓语动词：to do / doing / done 三种形态的分工</h3>
+    <div class="note-box" style="margin-top:0"><b>为什么需要非谓语？</b>一个简单句<b>只能有一个谓语动词</b>，句子里其他的动作必须「变形降级」（不随人称、时态变化），变成 <b>to do / doing / done</b> 三种形态。这是英语和中文最大的区别之一。</div>
+    <div class="grid g3">
+      <div class="card">
+        <div class="card-title">to do（不定式）<span class="cn">表目的 · 将来 · 一次</span></div>
+        <div class="ex">作主语：<b>To learn</b> English is fun. 学英语很有趣。<br>作宾语：I want <b>to learn</b> English.<br>作定语：I have homework <b>to do</b>. 我有作业要做。<br>作状语（目的）：I came here <b>to learn</b> English.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">doing（动名词）<span class="cn">表习惯 · 经历 · 名词性</span></div>
+        <div class="ex">作主语：<b>Swimming</b> is good for health.<br>作宾语：I enjoy <b>swimming</b>.<br>作表语：My hobby is <b>swimming</b>.<br>介词后：He is good at <b>swimming</b>.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">doing / done（分词）<span class="cn">主动进行 · 被动完成</span></div>
+        <div class="ex">作定语：the <b>running</b> boy 奔跑的男孩 / the <b>broken</b> window 破了的窗户<br>作状语：<b>Seeing</b> the teacher, he ran away. 看到老师，他跑了。<br>作补语：I heard him <b>singing</b>. 我听见他在唱。</div>
+      </div>
+    </div>
+    <div class="note-box"><b>为什么 doing 表「主动/正在」、done 表「被动/完成」？</b>doing 是动作正在进行、由主语自己发出（男孩自己跑）；done 是动作已完成、主语是承受者（窗户被打破）。一句话记：<b>doing = 主动进行，done = 被动完成</b>。</div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title">独立主格：状语从句的「省略版」</div>
+        <div class="ex">结构：<b>自己的主语 + 分词</b>，作状语，相当于把状语从句的主语换掉：<br><b>The teacher came in, the students standing up.</b> 老师进来，学生们站了起来。<br><b>Weather permitting, we&#39;ll go hiking.</b> 天气允许的话，我们就去远足。= If weather permits...</div>
+      </div>
+      <div class="card">
+        <div class="card-title">with 复合结构：with + 宾语 + 补语</div>
+        <div class="ex">宾语后接 分词 / 形容词 / 介词短语：<br>He left <b>with tears in his eyes</b>. 他含泪离开。<br>She slept <b>with the window open</b>. 她开着窗睡觉。<br><b>With the work done</b>, we went home. 工作做完后，我们回家了。</div>
+      </div>
+    </div>
+    <div class="note-box"><b>一句话总结：</b>to do 表「将来要做」，doing 表「正在 / 习惯 / 名词性」，done 表「被动 / 完成」；独立主格和 with 结构都是「小状语」——用非谓语给主句补一个背景信息。</div>
+  </div>
+</section>
+
+<!-- ===================== 05 形容词 ===================== -->
+<section class="sec alt" id="sec-adjs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 05 · 形容词</span>
+      <h2 class="sec-title">形容词：描述名词的样子</h2>
+      <p class="sec-sub">形容词负责「修饰名词」：放在名词前作定语，或放在系动词后作表语。核心技能是比较级和最高级。</p>
+      <div class="sec-head-line"></div>
+    </div>
+
+    <h3 style="margin:0 0 12px;font-size:17px;font-weight:700">5.1 位置：定语 vs 表语</h3>
+    <div class="grid g2">
+      <div class="card"><div class="card-title">定语：放在名词前</div><div class="ex">a <b>red</b> apple · a <b>happy</b> girl · an <b>interesting</b> book</div></div>
+      <div class="card"><div class="card-title">表语：放在系动词后</div><div class="ex">The apple is <b>red</b>. · She looks <b>happy</b>. · The book is <b>interesting</b>.</div></div>
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">5.2 比较级与最高级：规则 + 为什么</h3>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col style="width:26%"><col style="width:34%"><col style="width:40%"></colgroup>
+        <thead><tr><th>规则</th><th>举例</th><th>为什么</th></tr></thead>
+        <tbody>
+          <tr><td>单音节词：-er / -est</td><td class="en">tall → taller → tallest</td><td>单词加后缀最省力、读起来最顺</td></tr>
+          <tr><td>重读闭音节：双写尾字母</td><td class="en">big → bigger → biggest, hot → hotter</td><td>保住短元音读音（同动词双写规则）</td></tr>
+          <tr><td>辅音字母 + y：变 y 为 i</td><td class="en">happy → happier → happiest</td><td>y 前是辅音时变 i 更符合读音习惯</td></tr>
+          <tr><td>多音节词：more / most</td><td class="en">beautiful → more beautiful → most beautiful</td><td>长词再加 -er 太长难读，用 more / most 更清楚</td></tr>
+          <tr><td>不规则</td><td class="en">good/well → better → best；bad → worse → worst；many/much → more → most；little → less → least；far → farther/further</td><td>最常用的词保留古英语旧形式，需背诵</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box"><b>比较级句式：</b>A + 比较级 + <b>than</b> + B（A 比 B 更…）：Tom is taller <b>than</b> Jim. ｜ <b>as + 原级 + as</b>（和…一样）：She is as tall as me. ｜ 最高级：<b>the</b> + 最高级 + 范围（of / in）：He is <b>the tallest</b> in our class.</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">5.3 -ing 与 -ed 形容词</h3>
+    <div class="grid g2">
+      <div class="card"><div class="card-title">-ing：令人…的（形容事物）</div><div class="ex">an <b>interesting</b> book 有趣的书<br>a <b>boring</b> movie 无聊的电影</div></div>
+      <div class="card"><div class="card-title">-ed：感到…的（形容人）</div><div class="ex">I am <b>interested</b> in it. 我对它感兴趣。<br>I feel <b>bored</b>. 我感到无聊。</div></div>
+    </div>
+    <div class="note-box"><b>为什么？</b>-ing 描述「事物发出的影响」（书 → 令人感兴趣）；-ed 描述「人受到的感受」（我 → 感到感兴趣）。物发出 → -ing，人接收 → -ed。</div>
+  </div>
+</section>
+
+<!-- ===================== 06 副词 ===================== -->
+<section class="sec" id="sec-adverbs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 06 · 副词</span>
+      <h2 class="sec-title">副词：修饰动作与程度</h2>
+      <p class="sec-sub">副词修饰动词、形容词、副词或整个句子。先记住五大家族，再记住它们的位置规则。</p>
+      <div class="sec-head-line"></div>
+    </div>
+
+    <h3 style="margin:0 0 12px;font-size:17px;font-weight:700">6.1 副词的五大分类</h3>
+    <div class="grid g5">
+      <div class="card"><div class="card-title">时间</div><div class="ex"><b>now, today, yesterday, soon, already</b></div></div>
+      <div class="card"><div class="card-title">地点</div><div class="ex"><b>here, there, home, outside</b></div></div>
+      <div class="card"><div class="card-title">方式</div><div class="ex"><b>quickly, slowly, well, hard</b></div></div>
+      <div class="card"><div class="card-title">程度</div><div class="ex"><b>very, quite, too, so, much</b></div></div>
+      <div class="card"><div class="card-title">频率</div><div class="ex"><b>always, usually, often, sometimes, never</b></div></div>
+    </div>
+    <div class="note-box"><b>为什么副词要分类？</b>不同类副词回答不同问题：时间 → when？地点 → where？方式 → how？程度 → how much？频率 → how often？分类能帮你判断它该放在哪里。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">6.2 位置规则</h3>
+    <div class="grid g2">
+      <div class="card"><div class="card-title">频率副词：be 动词之后 / 实义动词之前</div><div class="ex">She is <b>always</b> late.<br>I <b>always</b> get up early.</div></div>
+      <div class="card"><div class="card-title">方式副词：动词后（或宾语后）</div><div class="ex">He runs <b>quickly</b>.<br>She speaks English <b>well</b>.</div></div>
+      <div class="card"><div class="card-title">程度副词：放在被修饰词前面</div><div class="ex">It is <b>very</b> hot. · I like it <b>very much</b>.</div></div>
+      <div class="card"><div class="card-title">时间 / 地点：常在句首或句尾</div><div class="ex"><b>Yesterday</b> I went there. · I went there <b>yesterday</b>.</div></div>
+    </div>
+    <div class="note-box"><b>为什么频率副词放 be 后、实义动词前？</b>英语的习惯是副词尽量靠近它所修饰的核心词：be 是句子的核心动词，所以 always 紧跟其后；实义动词本身是核心，所以放在它前面。位置错了会改变句子的自然感（always 放句首是强调用法）。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">6.3 副词的比较级</h3>
+    <div class="card">
+      <div class="ex">
+        单音节：fast → <b>faster</b> · hard → <b>harder</b><br>
+        多音节：carefully → <b>more carefully</b><br>
+        不规则：well → <b>better</b> · badly → <b>worse</b> · little → <b>less</b><br>
+        He runs faster <b>than</b> me. ｜ She speaks English more fluently than I do.
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">6.4 形容词变副词：-ly 的构成</h3>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col style="width:30%"><col style="width:34%"><col style="width:36%"></colgroup>
+        <thead><tr><th>规则</th><th>举例</th><th>为什么</th></tr></thead>
+        <tbody>
+          <tr><td>一般直接加 -ly</td><td class="en">quick → quickly, careful → carefully</td><td>加 -ly 把「性质」变成「方式」</td></tr>
+          <tr><td>辅音 + y → 变 y 为 i 加 -ly</td><td class="en">happy → happily, easy → easily</td><td>同复数 / 比较级规则，读音更顺</td></tr>
+          <tr><td>-le 结尾 → 去 e 加 y</td><td class="en">gentle → gently, terrible → terribly</td><td>避免两个 e 连读的怪异感</td></tr>
+          <tr><td>本身就是副词（不加 -ly）</td><td class="en">fast, hard, late, well, early</td><td>这些词形容词副词同形，属历史遗留</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-here-there">6.5 here / there 句型：地点副词 + 倒装</h3>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title">作地点副词：here 这里 · there 那里</div>
+        <div class="ex">Come <b>here</b>, please. 请到这里来。<br>Put the box <b>there</b>. 把箱子放那儿。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">句首倒装：Here / There + 动词 + 主语</div>
+        <div class="ex"><b>Here comes</b> the bus. 公交车来了。<br><b>There goes</b> the bell. 铃响了。<br><b>Here is</b> your ticket. 你的票在这儿。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">主语是代词时不倒装</div>
+        <div class="ex"><b>Here he comes</b>. 他来了。（不说 Here comes he）<br><b>There it is</b>. 它在那儿。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">there be 存在句</div>
+        <div class="ex"><b>There is</b> a book on the desk. 桌上有本书。<br>（详细用法见英文小技巧 01）</div>
+      </div>
+    </div>
+    <div class="note-box"><b>为什么地点词放句首要倒装？</b>把 here / there 提前、主语后置，是为了<b>强调地点并引起注意</b>（相当于中文「车来了！」里把「来」放在最后强调）。主语是代词时不倒装，因为代词很轻、不需要后置强调——这是英语固定的习惯，直接记住即可。</div>
+
+  </div>
+</section>
+
+<!-- ===================== 07 数词 ===================== -->
+<section class="sec alt" id="sec-numerals">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 07 · 数词</span>
+      <h2 class="sec-title">数词：基数词 · 序数词 · 常见用法</h2>
+      <p class="sec-sub">数词分「基数词」（几个）和「序数词」（第几）。掌握读写规则，就能处理时间、日期、号码、年龄、分数。</p>
+      <div class="sec-head-line"></div>
+    </div>
+
+    <h3 style="margin:0 0 12px;font-size:17px;font-weight:700">7.1 基数词：怎么读</h3>
+    <div class="grid g2">
+      <div class="card"><div class="card-title">0–20（先背熟）</div><div class="ex">one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty</div></div>
+      <div class="card"><div class="card-title">20–99：十位 + 连字符 + 个位</div><div class="ex">twenty-<b>one</b> · thirty-<b>five</b> · ninety-<b>nine</b></div></div>
+      <div class="card"><div class="card-title">百 / 千 / 百万：三位一分组</div><div class="ex">1,000 one <b>thousand</b> · 2,500 two thousand five hundred<br>1,000,000 one <b>million</b> · 3,000,000,000 three <b>billion</b></div></div>
+      <div class="card"><div class="card-title">约数：复数表「成百上千」</div><div class="ex"><b>hundreds of</b> 成百的 · <b>thousands of</b> 成千的 · <b>millions of</b> 数百万的</div></div>
+    </div>
+    <div class="note-box"><b>为什么 hundred / thousand 前有数字时用单数？</b>two hundred 里的 hundred 是「计量单位」，和 two apples 一样不加 s；只有表示「不确定的大概数量」时才用复数 hundreds of。注意多位数的读法中间不加 and：two thousand five hundred，不是 two thousand and five hundred（英语按三位一组读）。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">7.2 序数词：第几</h3>
+    <div class="grid g2">
+      <div class="card"><div class="card-title">1–3 特殊</div><div class="ex"><b>first</b>（第1）· <b>second</b>（第2）· <b>third</b>（第3）</div></div>
+      <div class="card"><div class="card-title">4–19：基数词 + th</div><div class="ex">fourth · fifth（不是 fiveth）· eighth · ninth · twelfth · nineteenth</div></div>
+      <div class="card"><div class="card-title">整十：变 y 为 ie 再加 th</div><div class="ex">twenty → <b>twentieth</b> · thirty → <b>thirtieth</b> · ninety → <b>ninetieth</b></div></div>
+      <div class="card"><div class="card-title">几十几：只变个位</div><div class="ex">twenty-one → twenty-<b>first</b> · ninety-nine → ninety-<b>ninth</b></div></div>
+    </div>
+    <div class="note-box"><b>为什么序数词前通常用 the？</b>序数词表示「独一无二的第几名」，是特指，所以前面加 the：the first lesson 第一课 · the third floor 三楼。这和第 8 章冠词的「最高级、序数词前用 the」是同一规则。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">7.3 常见用法速查</h3>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+        <thead><tr><th>场景</th><th>写法 / 读法</th><th>注意</th></tr></thead>
+        <tbody>
+          <tr><td>时间</td><td class="en">7:30 = seven thirty / half past seven<br>9:15 = nine fifteen / a quarter past nine</td><td>past（过）、to（差）、quarter（刻）、half（半）</td></tr>
+          <tr><td>日期</td><td class="en">May 1st = May the first / the first of May</td><td>日期用序数词读</td></tr>
+          <tr><td>年份</td><td class="en">2026 = twenty twenty-six<br>1998 = nineteen ninety-eight</td><td>两位两位读；2000 读 two thousand</td></tr>
+          <tr><td>电话号码</td><td class="en">139-xxxx = one three nine…（逐个数字读）</td><td>0 读 zero 或 oh</td></tr>
+          <tr><td>年龄</td><td class="en">ten years old / at the age of ten</td><td>year 复数加 s</td></tr>
+          <tr><td>编号</td><td class="en">Room 302 · No. 5 · Bus No. 12</td><td>编号用基数词、首字母大写</td></tr>
+          <tr><td>分数</td><td class="en">1/3 = one third · 2/3 = two thirds · 1/2 = a half · 1/4 = a quarter</td><td>分子用基数词、分母用序数词；分子大于 1 分母加 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 冠词 ===================== -->
+<section class="sec alt" id="sec-articles">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 08 · 冠词</span>
+      <h2 class="sec-title">冠词 a / an / the：名词前的小帽子</h2>
+      <p class="sec-sub">冠词永远放在名词前，用来帮助说明名词。中文没有冠词，这是最容易漏掉、也最该掌握的规则。</p>
+      <div class="sec-head-line"></div>
+    </div>
+
+    <h3 style="margin:0 0 12px;font-size:17px;font-weight:700" id="sec-art-indef">8.1 不定冠词 a / an（泛指「一个」）</h3>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title">a：用在辅音音素开头的词前</div>
+        <div class="ex">a <b>book</b> 一本书<br>a <b>university</b>（读 /juː/，辅音开头）<br>a <b>one-way street</b>（读 /w/，辅音开头）</div>
+      </div>
+      <div class="card">
+        <div class="card-title">an：用在元音音素开头的词前</div>
+        <div class="ex">an <b>apple</b> 一个苹果<br>an <b>hour</b>（h 不发音，读 /aʊə/）<br>an <b>8-year-old boy</b>（读 /eɪ/，元音开头）</div>
+      </div>
+    </div>
+    <div class="note-box">
+      <b>判断看「读音」不看字母：</b>an hour / an honest boy（h 不发音，所以用 an）；a university / a European（开头虽是元音字母 u / e，但读辅音 /j/，所以用 a）。
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-art-def">8.2 定冠词 the（特指「这个 / 那个」）</h3>
+    <div class="grid g2">
+      <div class="card"><div class="card-title">① 特指双方都知道的人或事物</div><div class="ex">Open <b>the</b> door, please. 请开门。</div></div>
+      <div class="card"><div class="card-title">② 上文提到过的事物</div><div class="ex">I saw a cat. <b>The</b> cat was black. 我看到一只猫，那只猫是黑的。</div></div>
+      <div class="card"><div class="card-title">③ 世界上独一无二的事物</div><div class="ex"><b>the</b> sun · <b>the</b> moon · <b>the</b> earth</div></div>
+      <div class="card"><div class="card-title">④ 最高级、序数词前</div><div class="ex"><b>the</b> best student · <b>the</b> first lesson</div></div>
+      <div class="card"><div class="card-title">⑤ 乐器前</div><div class="ex">play <b>the</b> piano · play <b>the</b> violin</div></div>
+      <div class="card"><div class="card-title">⑥ 姓氏复数表「一家人」、江河湖海前</div><div class="ex"><b>the</b> Smiths 史密斯一家 · <b>the</b> Yangtze River 长江</div></div>
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-art-zero">8.3 零冠词（不用冠词的情况）</h3>
+    <div class="grid g2">
+      <div class="card"><div class="card-title">① 泛指复数名词 / 不可数名词</div><div class="ex">Books are useful. · Water is important.</div></div>
+      <div class="card"><div class="card-title">② 三餐</div><div class="ex">have breakfast / lunch / dinner</div></div>
+      <div class="card"><div class="card-title">③ 球类、棋类运动</div><div class="ex">play basketball · play chess</div></div>
+      <div class="card"><div class="card-title">④ 学科与语言</div><div class="ex">study English · learn math</div></div>
+      <div class="card"><div class="card-title">⑤ 人名、地名等专有名词</div><div class="ex">China · Beijing · Mr. Smith</div></div>
+      <div class="card"><div class="card-title">⑥ by + 交通工具（固定搭配）</div><div class="ex">by bus · by car · by bike</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09 方位介词 ===================== -->
+<section class="sec alt" id="sec-preps">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 09 · 介词</span>
+      <h2 class="sec-title">30 个方位介词（含图解示意）</h2>
+      <p class="sec-sub">橙色圆点相对蓝色圆柱的位置，就是该介词表达的空间关系（示意图，仅作理解辅助）。</p>
+      <div class="sec-head-line"></div>
+    </div>
+    <div class="grid g3" id="prepGrid">
+      <div class="card prep-card"><div class="pc-txt">加载中…</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10 连词与感叹词 ===================== -->
+<section class="sec alt" id="sec-conjs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 10 · 连词</span>
+      <h2 class="sec-title">连词：把句子连起来 · 感叹词：独立的情感词</h2>
+      <p class="sec-sub">连词负责连接词、短语或句子；感叹词独立使用，只表达情感，不参与句子结构。</p>
+      <div class="sec-head-line"></div>
+    </div>
+
+    <h3 style="margin:0 0 12px;font-size:17px;font-weight:700">10.1 并列连词：连接地位平等的成分</h3>
+    <div class="grid g2">
+      <div class="card"><div class="card-title">and 和 / 并且（并列）</div><div class="ex">I like apples <b>and</b> bananas.</div></div>
+      <div class="card"><div class="card-title">but 但是（转折）</div><div class="ex">He is young <b>but</b> clever.</div></div>
+      <div class="card"><div class="card-title">or 或者（选择）/ 否定句中表「也不」</div><div class="ex">Tea <b>or</b> coffee? · I don&#39;t like tea <b>or</b> coffee.</div></div>
+      <div class="card"><div class="card-title">so 所以（结果）</div><div class="ex">It rained, <b>so</b> I stayed home.</div></div>
+    </div>
+    <div class="note-box"><b>为什么叫「并列」连词？</b>它们连接的两部分是平等关系：and 连接两个并列的名词 / 句子，but 连接两个对比的内容，谁也不是谁的从句——去掉任意一边，另一边的句子结构依然完整。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">10.2 从属连词：引导从句</h3>
+    <div class="grid g2">
+      <div class="card"><div class="card-title">时间：when, while, before, after, since, until</div><div class="ex"><b>When</b> I grow up, I will be a doctor.</div></div>
+      <div class="card"><div class="card-title">条件：if / unless</div><div class="ex"><b>If</b> it rains, I will stay at home.</div></div>
+      <div class="card"><div class="card-title">原因：because / since</div><div class="ex">I was late <b>because</b> the bus was slow.</div></div>
+      <div class="card"><div class="card-title">让步：although / though</div><div class="ex"><b>Although</b> it was cold, he went out.</div></div>
+    </div>
+    <div class="note-box"><b>为什么叫「从属」连词？</b>它引导的从句是「附属品」——从句不能独立成句，必须挂在主句上：Because the bus was slow（原因从句）单独说不完整，必须接主句 I was late。连词把两个句子连成一个整体，从句可以放句首或主句后。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">10.3 常见易错：because 与 so 不同时用</h3>
+    <div class="card">
+      <div class="ex">
+        <span class="err">✗</span> Because it rained, so I stayed home.（中文「因为…所以…」的习惯）<br>
+        <span class="ok">✓</span> Because it rained, I stayed home.<br>
+        <span class="ok">✓</span> It rained, so I stayed home.
+      </div>
+    </div>
+    <div class="note-box"><b>为什么？</b>英语里 because 已经标记了「原因」，so 已经标记了「结果」，出现一次就够了；同时使用等于把原因和结果各标记两遍，逻辑重复。中英文习惯相反，这是最常见的「中式英语」之一。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-interj">10.4 感叹词：不参与句子结构</h3>
+    <div class="card">
+      <div class="ex">
+        <b>oh</b> 哦 · <b>wow</b> 哇 · <b>oops</b> 哎呀 · <b>well</b> 嗯 · <b>hi / hello</b> 你好 · <b>bye</b> 再见 · <b>alas</b> 唉<br>
+        <b>Wow!</b> What a big tree! 哇，好大的树！
+      </div>
+    </div>
+    <div class="note-box"><b>为什么叫「感叹词」？</b>它独立于句子结构之外，不充当主语、谓语等任何成分，只表达说话人的情感或语气——相当于中文的「哇！唉！嗨！」，所以称"感叹"。</div>
+  </div>
+</section>
+
+<!-- ===================== 11 疑问词 ===================== -->
+<section class="sec alt" id="sec-questions">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 11 · 疑问词</span>
+      <h2 class="sec-title">18 个疑问词</h2>
+      <p class="sec-sub">用它们来提问：什么、为什么、哪里、什么时候、怎么……记住每个疑问词的用途。</p>
+      <div class="sec-head-line"></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><b class="en" style="font-size:16px">what</b> <span style="margin-left:6px">问什么</span></div>
+      <div class="card"><b class="en" style="font-size:16px">why</b> <span style="margin-left:6px">问原因</span></div>
+      <div class="card"><b class="en" style="font-size:16px">where</b> <span style="margin-left:6px">问哪里</span></div>
+      <div class="card"><b class="en" style="font-size:16px">which</b> <span style="margin-left:6px">问哪个</span></div>
+      <div class="card"><b class="en" style="font-size:16px">who</b> <span style="margin-left:6px">问是谁</span></div>
+      <div class="card"><b class="en" style="font-size:16px">whose</b> <span style="margin-left:6px">问谁的</span></div>
+      <div class="card"><b class="en" style="font-size:16px">how often</b> <span style="margin-left:6px">问频率（多久一次）</span></div>
+      <div class="card"><b class="en" style="font-size:16px">how soon</b> <span style="margin-left:6px">问多久之后</span></div>
+      <div class="card"><b class="en" style="font-size:16px">how heavy</b> <span style="margin-left:6px">问多重</span></div>
+      <div class="card"><b class="en" style="font-size:16px">how old</b> <span style="margin-left:6px">问年龄</span></div>
+      <div class="card"><b class="en" style="font-size:16px">how many</b> <span style="margin-left:6px">问多少（可数）</span></div>
+      <div class="card"><b class="en" style="font-size:16px">how much</b> <span style="margin-left:6px">问价格 / 多少（不可数）</span></div>
+      <div class="card"><b class="en" style="font-size:16px">how tall</b> <span style="margin-left:6px">问多高</span></div>
+      <div class="card"><b class="en" style="font-size:16px">how big</b> <span style="margin-left:6px">问多大</span></div>
+      <div class="card"><b class="en" style="font-size:16px">how long</b> <span style="margin-left:6px">问多长 / 多久</span></div>
+      <div class="card"><b class="en" style="font-size:16px">what time</b> <span style="margin-left:6px">问几点</span></div>
+      <div class="card"><b class="en" style="font-size:16px">how</b> <span style="margin-left:6px">问怎样</span></div>
+      <div class="card"><b class="en" style="font-size:16px">when</b> <span style="margin-left:6px">问什么时候</span></div>
+    </div>
+    <div class="note-box">
+      <b>小知识：</b>它们统称<b>疑问词</b>。其中 what / which / who / whose 是<b>疑问代词</b>（代替名词），而 why / where / when / how 等是<b>疑问副词</b>（修饰动词），所以严格说不能全部叫「疑问代词」。
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 12 句子成分 ===================== -->
+<section class="sec" id="sec-components">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 12 · 句法</span>
+      <h2 class="sec-title">8 种句子成分</h2>
+      <p class="sec-sub">分析句子时先找「主谓宾」，再看「定状补」和同位语。一个句子通常只有一个谓语动词。</p>
+      <div class="sec-head-line"></div>
+    </div>
+    <div class="grid g4">
+      <div class="card">
+        <div class="card-title">主语 <span class="en">Subject</span></div>
+        <div class="mean">句子说明的人或事物，动作的执行者</div>
+        <div class="ex"><b>The cat</b> sleeps on the sofa.<br><span class="cn">猫在沙发上睡觉。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">谓语 <span class="en">Predicate</span></div>
+        <div class="mean">说明主语的动作或状态（通常是动词）</div>
+        <div class="ex">The cat <b>sleeps</b> on the sofa.<br><span class="cn">猫在沙发上睡觉。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">宾语 <span class="en">Object</span></div>
+        <div class="mean">动作的承受者或对象</div>
+        <div class="ex">She likes <b>ice cream</b>.<br><span class="cn">她喜欢冰淇淋。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">表语 <span class="en">Predicative</span></div>
+        <div class="mean">说明主语的身份、特征或状态，常在系动词后</div>
+        <div class="ex">He is <b>a teacher</b>.<br><span class="cn">他是一位老师。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">定语 <span class="en">Attribute</span></div>
+        <div class="mean">修饰名词或代词，说明其性质或特征</div>
+        <div class="ex">This is a <b>red</b> apple.<br><span class="cn">这是一个红苹果。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">状语 <span class="en">Adverbial</span></div>
+        <div class="mean">修饰动词、形容词或副词，说明时间、地点、方式等</div>
+        <div class="ex">He runs <b>quickly</b>.<br><span class="cn">他跑得很快。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">补语 <span class="en">Complement</span></div>
+        <div class="mean">补充说明主语或宾语的状态（宾语补足语 / 主语补足语）</div>
+        <div class="ex">We made <b>him happy</b>.<br><span class="cn">我们让他很高兴。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">同位语 <span class="en">Appositive</span></div>
+        <div class="mean">紧跟名词或代词后，对其进行解释说明</div>
+        <div class="ex"><b>Mr. Smith, our neighbor</b>, is friendly.<br><span class="cn">史密斯先生（我们的邻居）很友好。</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <b>句子成分小口诀（来自你的笔记）：</b>主 + 动 + 宾 + 方式 + 地点 + 时间。
+      <div style="margin-top:8px;font-size:14.5px">
+        Lingling <b class="en">does</b> her homework carefully at home every day.<br>
+        <span class="cn" style="font-size:13px">玲玲每天在家里认真地做作业。（主语 Lingling · 谓语 does · 宾语 her homework · 状语 carefully 方式 · at home 地点 · every day 时间）</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 13 句型结构 ===================== -->
+<section class="sec alt" id="sec-structures">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 13 · 句法</span>
+      <h2 class="sec-title">句型结构：8 大结构 · 5 大从句 · 4 大句子种类</h2>
+      <p class="sec-sub">基本句型决定句子的骨架，从句和句子种类决定句子的丰富程度。</p>
+      <div class="sec-head-line"></div>
+    </div>
+
+    <h3 style="margin:0 0 12px;font-size:17px;font-weight:700" id="sec-str-structures">13.1 8 大句子结构</h3>
+    <div class="hl-legend"><b>荧光笔标注：</b><span class="hl-s">主语</span> <span class="hl-v">谓语</span> <span class="hl-o">宾语</span> <span class="hl-io">间接宾语</span> <span class="hl-p">表语</span> <span class="hl-c">补语</span> <span class="hl-adv">状语</span> <span class="hl-cl">从句</span></div>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup>
+          <col style="width:16%"><col style="width:22%"><col style="width:30%"><col style="width:32%">
+        </colgroup>
+        <thead>
+          <tr><th>结构</th><th>公式</th><th>例句</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>① 主谓结构</td><td class="en">S + V</td><td class="en"><span class="hl-s">Birds</span> <span class="hl-v">sing</span>.</td><td>鸟在唱歌。</td></tr>
+          <tr><td>② 主谓宾宾补</td><td class="en">S + V + O + C</td><td class="en"><span class="hl-s">I</span> <span class="hl-v">find</span> <span class="hl-o">the book</span> <span class="hl-c">interesting</span>.</td><td>我觉得这本书有趣。</td></tr>
+          <tr><td>③ 主谓双宾</td><td class="en">S + V + O + O</td><td class="en"><span class="hl-s">He</span> <span class="hl-v">gave</span> <span class="hl-io">me</span> <span class="hl-o">a book</span>.</td><td>他给了我一本书（间接宾语 me + 直接宾语 a book）。</td></tr>
+          <tr><td>④ 主谓宾结构</td><td class="en">S + V + O</td><td class="en"><span class="hl-s">She</span> <span class="hl-v">reads</span> <span class="hl-o">books</span>.</td><td>她读书。</td></tr>
+          <tr><td>⑤ 名词性从句 <span class="err" style="font-weight:400;font-size:12px">(从句)</span></td><td class="en">S + V + that / wh- / if / whether 从句</td><td class="en"><span class="hl-s">I</span> <span class="hl-v">know</span> <span class="hl-cl">that he is right</span>.</td><td>我知道他是对的（宾语从句）。</td></tr>
+          <tr><td>⑥ 副词性从句（状语从句）<span class="err" style="font-weight:400;font-size:12px">(从句)</span></td><td class="en">主句 + when / if / because 从句</td><td class="en"><span class="hl-s">I</span> <span class="hl-v">will go</span> <span class="hl-adv">if it rains</span>.</td><td>如果下雨我就去。</td></tr>
+          <tr><td>⑦ 主系表结构</td><td class="en">S + V(系动词) + P</td><td class="en"><span class="hl-s">He</span> <span class="hl-v">is</span> <span class="hl-p">a teacher</span>.</td><td>他是一名老师。</td></tr>
+          <tr><td>⑧ 形容词性从句（定语从句）<span class="err" style="font-weight:400;font-size:12px">(从句)</span></td><td class="en">先行词 + that / wh- / whose 从句</td><td class="en"><span class="hl-s">This</span> <span class="hl-v">is</span> <span class="hl-cl">the man who helped me</span>.</td><td>这就是帮助过我的那个人。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box">
+      <b>说明：</b>真正的英语基本句型是 ① 主谓、② 主谓宾、③ 主谓双宾、④ 主谓宾宾补、⑦ 主系表；而 ⑤⑥⑧ 属于<b>从句类型</b>（名词性 / 状语 / 定语从句），不是基本句型 —— 理解它们的区别，长句才读得懂。
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-str-clauses">13.2 5 大从句</h3>
+    <div class="grid g3">
+      <div class="card">
+        <div class="card-title">宾语从句</div>
+        <div class="mean">在句子中充当宾语的句子</div>
+        <div class="ex">He said <b>that he wanted to be a teacher</b> when he grew up.<br><span class="cn">他说长大后想当一名老师。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">状语从句</div>
+        <div class="mean">充当状语，修饰谓语、定语或整个句子</div>
+        <div class="ex"><b>When it rains</b>, I go to school by bus.<br><span class="cn">下雨时，我坐公交上学。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">定语从句</div>
+        <div class="mean">修饰名词、代词的成分（先行词 + 从句）</div>
+        <div class="ex">This is the man <b>who helped me</b>.<br><span class="cn">这就是帮助过我的那个人。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">主语从句</div>
+        <div class="mean">在复合句中充当主语的句子</div>
+        <div class="ex"><b>That the earth is round</b> is a fact.<br><span class="cn">地球是圆的，这是事实。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">表语从句</div>
+        <div class="mean">在复合句中作表语，说明主语是什么或怎么样</div>
+        <div class="ex">The fact is <b>that you are a teacher</b>.<br><span class="cn">事实是：你是一名老师。</span></div>
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-str-types">13.3 4 大句子种类</h3>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title">陈述句</div>
+        <div class="mean">肯定结构 / 否定结构，陈述事实</div>
+        <div class="ex">We <b>have</b> a new classroom.<br><span class="cn">我们有一间新教室。</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">祈使句</div>
+        <div class="mean">肯定式以动词原形开头，可加 please；否定式用 Don&#39;t</div>
+        <div class="ex"><b>Don&#39;t</b> worry!<br><span class="cn">别担心！</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">感叹句</div>
+        <div class="mean">表达强烈感情，由 what 或 how 引导</div>
+        <div class="ex"><b>What</b> a hot day it is!<br><span class="cn">好热的天啊！</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">一般疑问句</div>
+        <div class="mean">以助动词 / be 动词开头，回答 Yes / No</div>
+        <div class="ex"><b>Can</b> you do kung fu?<br><span class="cn">你会功夫吗？</span></div>
+      </div>
+    </div>
+    <h3 style="margin:34px 0 12px;font-size:17px;font-weight:700" id="sec-nominal">13.4 名词性从句：整个从句当一个「名词」用</h3>
+    <div class="note-box" style="margin-top:0"><b>为什么叫「名词性从句」？</b>从句整体扮演名词的角色——名词能当主语、宾语、表语、同位语，从句也一样能当。</div>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col style="width:20%"><col style="width:38%"><col style="width:42%"></colgroup>
+        <thead><tr><th>类型</th><th>例句</th><th>从句在句中当什么</th></tr></thead>
+        <tbody>
+          <tr><td class="en">主语从句</td><td class="en">What he said is true.</td><td>整个从句是句子的<b>主语</b>（他说的话 = 主语）</td></tr>
+          <tr><td class="en">宾语从句</td><td class="en">I know what he said.</td><td>从句是动词 know 的<b>宾语</b></td></tr>
+          <tr><td class="en">表语从句</td><td class="en">This is what he said.</td><td>从句是 be 动词后的<b>表语</b></td></tr>
+          <tr><td class="en">同位语从句</td><td class="en">The news that he won made us happy.</td><td>从句解释 news 的<b>内容</b>（news 和从句是同一件事）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box"><b>三个引导词怎么选？</b>① 陈述一件「事实」用 <b>that</b>（The news <b>that</b> he won...）；② 「是否」用 <b>whether / if</b>（I don&#39;t know <b>whether</b> he will come.）；③ 「什么 / 谁 / 哪里…」用<b>疑问词</b>（what, who, where, when...）。判断法：从句缺什么成分，就用带那个意思的引导词。</div>
+
+    <h3 style="margin:34px 0 12px;font-size:17px;font-weight:700" id="sec-emphasis">13.5 强调句：It is ... that ...（聚光灯句型）</h3>
+    <div class="note-box" style="margin-top:0"><b>为什么叫「聚光灯」？</b>把想突出的部分放进 <b>It is/was ... that ...</b> 这个框里，其余部分照原样放后面——被框住的部分就是句子的焦点。</div>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col style="width:26%"><col style="width:42%"><col style="width:32%"></colgroup>
+        <thead><tr><th>强调什么</th><th>例句</th><th>意思</th></tr></thead>
+        <tbody>
+          <tr><td>主语（人）</td><td class="en">It was Tom that / who helped me.</td><td>帮我的是汤姆</td></tr>
+          <tr><td>时间</td><td class="en">It was yesterday that he left.</td><td>他是昨天走的</td></tr>
+          <tr><td>地点</td><td class="en">It was in Beijing that we met.</td><td>我们是在北京遇见的</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box"><b>判断法：</b>把 <b>It is/was ... that</b> 拿掉，剩下的句子依然完整（Tom helped me. / He left yesterday.），就是强调句。<b>注意：</b>不能强调谓语动词——动词要用 do / does / did 强调（I <b>do</b> like it.）；被强调部分是「人」时 that 可换成 who。</div>
+
+    <h3 style="margin:34px 0 12px;font-size:17px;font-weight:700" id="sec-inversion">13.6 倒装句：把「该在后」的成分提到前面</h3>
+    <div class="note-box" style="margin-top:0"><b>为什么倒装？</b>英语正常语序是「主语在前」。把 <b>地点词 / 否定词 / only</b> 等提前到句首，谓语或助动词跟着提前，是为了<b>强调、引起注意</b>。</div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title">完全倒装：地点词 / 介词短语开头</div>
+        <div class="ex"><b>Here comes</b> the bus. 公交车来了。<br><b>In the room sat</b> an old man. 房间里坐着一位老人。<br><b>注意：</b>主语是代词时不倒装：<b>Here he comes</b>. 他来了。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">部分倒装：助动词 / 情态动词提前</div>
+        <div class="ex">否定词开头：<b>Never have I</b> seen such a view. 我从未见过这样的景色。<br>only 开头：<b>Only then did I</b> understand. 直到那时我才明白。<br>so / nor 表「也 / 也不」：So am I. 我也是。Neither can I. 我也不行。<br>虚拟省略 if：<b>Had I known</b>, I would have helped. 我早知道就会帮忙了。</div>
+      </div>
+    </div>
+    <div class="note-box"><b>一句话记：</b>句首出现<b>地点词 / 否定词 / only / so-nor</b>，就想「要不要倒装」——地点词开头用完全倒装（动词+主语），否定 / only 开头用部分倒装（助动词+主语）。</div>
+
+    <h3 style="margin:34px 0 12px;font-size:17px;font-weight:700" id="sec-ellipsis">13.7 省略句：省掉重复的部分</h3>
+    <div class="note-box" style="margin-top:0"><b>为什么能省略？</b>语言讲究效率——上下文已经明白、或句式允许省略的成分，说出来反而啰嗦。</div>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col style="width:26%"><col style="width:40%"><col style="width:34%"></colgroup>
+        <thead><tr><th>省略场景</th><th>例句</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>回答省略</td><td class="en">—Do you like tea? —Yes, I do (like tea).</td><td>答句省掉重复的 like tea</td></tr>
+          <tr><td>连词后省略</td><td class="en">If (it is) possible, call me.</td><td>it is 可省</td></tr>
+          <tr><td>不定式省略</td><td class="en">—Will you come? —I&#39;d like to (come).</td><td>省动词只留 to</td></tr>
+          <tr><td>感叹句省略</td><td class="en">What a beautiful day (it is)!</td><td>it is 可省</td></tr>
+          <tr><td>口语短句</td><td class="en">No problem. / Not yet. / Same old.</td><td>口语省主语 / 谓语是常态</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box"><b>判断原则：</b>省略的只能是「补回去也不影响理解」的部分；省掉后句子必须依然清楚。口语短句（No problem 等）就是省略句的日常用法。</div>
+  </div>
+</section>
+
+<!-- ===================== 14 时态 ===================== -->
+<section class="sec" id="sec-tenses">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 14 · 时态</span>
+      <h2 class="sec-title">时态：16 种结构 + 8 大速查 + 逐时态详解</h2>
+      <p class="sec-sub">时态 = 动作发生的时间 + 动作的状态。先记 16 种结构公式，再对照例句和标志词理解。</p>
+      <div class="sec-head-line"></div>
+    </div>
+
+    <h3 style="margin:0 0 12px;font-size:17px;font-weight:700" id="sec-ten-16">14.1 16 种时态结构总表</h3>
+    <div class="grid g4">
+      <div class="card"><div class="card-title">① 一般现在时</div><div class="ex en">do / does</div></div>
+      <div class="card"><div class="card-title">② 一般过去时</div><div class="ex en">did</div></div>
+      <div class="card"><div class="card-title">③ 一般将来时</div><div class="ex en">will do</div></div>
+      <div class="card"><div class="card-title">④ 过去进行时</div><div class="ex en">was / were doing</div></div>
+      <div class="card"><div class="card-title">⑤ 过去将来时</div><div class="ex en">would do</div></div>
+      <div class="card"><div class="card-title">⑥ 现在进行时</div><div class="ex en">be doing</div></div>
+      <div class="card"><div class="card-title">⑦ 将来进行时</div><div class="ex en">will be doing</div></div>
+      <div class="card"><div class="card-title">⑧ 现在完成时</div><div class="ex en">have / has done</div></div>
+      <div class="card"><div class="card-title">⑨ 过去完成时</div><div class="ex en">had done</div></div>
+      <div class="card"><div class="card-title">⑩ 将来完成时</div><div class="ex en">will have done</div></div>
+      <div class="card"><div class="card-title">⑪ 过去将来进行时</div><div class="ex en">would be doing</div></div>
+      <div class="card"><div class="card-title">⑫ 过去将来完成时</div><div class="ex en">would have done</div></div>
+      <div class="card"><div class="card-title">⑬ 现在完成进行时</div><div class="ex en">have / has been doing</div></div>
+      <div class="card"><div class="card-title">⑭ 过去完成进行时</div><div class="ex en">had been doing</div></div>
+      <div class="card"><div class="card-title">⑮ 将来完成进行时</div><div class="ex en">will have been doing</div></div>
+      <div class="card"><div class="card-title">⑯ 过去将来完成进行时</div><div class="ex en">would have been doing</div></div>
+    </div>
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-ten-8">14.2 8 大核心时态速查</h3>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup>
+          <col style="width:13%"><col style="width:19%"><col style="width:22%"><col style="width:20%"><col style="width:26%">
+        </colgroup>
+        <thead>
+          <tr><th>时态</th><th>结构</th><th>用法</th><th>时间标志</th><th>例句</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>① 一般现在时</td><td class="en">主 + V(s/es)</td><td>经常、习惯、客观事实</td><td>always, often, usually, every day</td><td class="en">I go to school every day.</td></tr>
+          <tr><td>② 一般将来时</td><td class="en">主 + will + V</td><td>将来发生的动作</td><td>tomorrow, next week</td><td class="en">I will go tomorrow.</td></tr>
+          <tr><td>③ 一般过去时</td><td class="en">主 + V(ed)</td><td>过去发生的动作</td><td>yesterday, last year</td><td class="en">I went to school.</td></tr>
+          <tr><td>④ 现在进行时</td><td class="en">主 + am/is/are + V-ing</td><td>现在正在进行</td><td>now, at the moment</td><td class="en">I am reading now.</td></tr>
+          <tr><td>⑤ 现在完成时</td><td class="en">主 + have/has + V-pp</td><td>过去发生，影响现在</td><td>already, yet, ever</td><td class="en">I have finished.</td></tr>
+          <tr><td>⑥ 将来进行时</td><td class="en">主 + will be + V-ing</td><td>将来某时正在进行</td><td>this time tomorrow</td><td class="en">I will be reading.</td></tr>
+          <tr><td>⑦ 将来完成时</td><td class="en">主 + will have + V-pp</td><td>将来某时已完成</td><td>by + 将来时间</td><td class="en">I will have finished.</td></tr>
+          <tr><td>⑧ 过去进行时</td><td class="en">主 + was/were + V-ing</td><td>过去某时正在进行</td><td>at that time</td><td class="en">I was reading then.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box">
+      <b>符号说明：</b>V = 动词原形 · V(s/es) = 第三人称单数 · V(ed) = 过去式 · V-ing = 现在分词 · V-pp = 过去分词
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-ten-detail">14.3 16 种时态逐条详解（例句均以 do homework「做作业」为例）</h3>
+    <div class="grid g2">
+      <div class="card tense-card">
+        <div class="t-form">① 一般现在时 do / does</div>
+        <div class="t-mean">表示经常性、习惯性的动作，或客观事实 / 规律。</div>
+        <div class="t-ex">I <b>do</b> my homework. 我做作业。</div>
+        <div class="t-flags"><span class="flag">always</span><span class="flag">usually</span><span class="flag">often</span><span class="flag">sometimes</span><span class="flag">every day</span><span class="flag">once a week</span><span class="flag">in the morning</span></div>
+      </div>
+      <div class="card tense-card">
+        <div class="t-form">② 一般过去时 did</div>
+        <div class="t-mean">表示过去发生的动作，或过去的习惯性动作。</div>
+        <div class="t-ex">I <b>did</b> my homework yesterday. 我昨天做了作业。</div>
+        <div class="t-flags"><span class="flag">yesterday</span><span class="flag">ago</span><span class="flag">last week</span><span class="flag">last year</span><span class="flag">the day before yesterday</span><span class="flag">once</span><span class="flag">just now</span></div>
+      </div>
+      <div class="card tense-card">
+        <div class="t-form">③ 一般将来时 will do</div>
+        <div class="t-mean">表示将来发生的动作、计划打算的动作。</div>
+        <div class="t-ex">I <b>will do</b> my homework tomorrow. 我明天会做作业。</div>
+        <div class="t-flags"><span class="flag">tomorrow</span><span class="flag">next week</span><span class="flag">the day after tomorrow</span><span class="flag">soon</span><span class="flag">in + 一段时间</span></div>
+      </div>
+      <div class="card tense-card">
+        <div class="t-form">④ 过去进行时 was / were doing</div>
+        <div class="t-mean">表示过去某一个时间点正在进行的动作。</div>
+        <div class="t-ex">I <b>was doing</b> my homework at that time. 那时我正在做作业。</div>
+        <div class="t-flags"><span class="flag">at that time</span><span class="flag">at that moment</span></div>
+      </div>
+      <div class="card tense-card">
+        <div class="t-form">⑤ 过去将来时 would do</div>
+        <div class="t-mean">从过去某一时刻来看，将要发生的动作。</div>
+        <div class="t-ex">I said I <b>would do</b> my homework tomorrow. 我说过明天我会做作业。</div>
+        <div class="t-flags"><span class="flag">常用于宾语从句</span><span class="flag">would / was going to</span></div>
+      </div>
+      <div class="card tense-card">
+        <div class="t-form">⑥ 现在进行时 be doing</div>
+        <div class="t-mean">表示此刻正在进行的动作。</div>
+        <div class="t-ex">I <b>am doing</b> my homework now. 我现在正在做作业。</div>
+        <div class="t-flags"><span class="flag">now</span><span class="flag">look</span><span class="flag">listen</span><span class="flag">at present</span><span class="flag">right now</span><span class="flag">at this moment</span></div>
+      </div>
+      <div class="card tense-card">
+        <div class="t-form">⑦ 将来进行时 will be doing</div>
+        <div class="t-mean">表示将来某一时刻正在进行的动作。</div>
+        <div class="t-ex">I <b>will be doing</b> my homework at 9:00 tomorrow. 明天九点我会正在做作业。</div>
+        <div class="t-flags"><span class="flag">at 9:00 tomorrow</span><span class="flag">next week / month</span></div>
+      </div>
+      <div class="card tense-card">
+        <div class="t-form">⑧ 现在完成时 have / has done</div>
+        <div class="t-mean">表示过去发生的动作对现在有影响，或持续到现在。</div>
+        <div class="t-ex">I <b>have done</b> my homework. 我做完作业了。</div>
+        <div class="t-flags"><span class="flag">already</span><span class="flag">yet</span><span class="flag">just</span><span class="flag">ever</span><span class="flag">never</span><span class="flag">before</span><span class="flag">so far</span><span class="flag">up to now</span><span class="flag">for + 一段时间</span></div>
+      </div>
+      <div class="card tense-card">
+        <div class="t-form">⑨ 过去完成时 had done</div>
+        <div class="t-mean">表示过去某一时间点以前已经发生的动作（过去的过去）。</div>
+        <div class="t-ex">I <b>had done</b> my homework by the end of last week. 上周末前我已经做完作业了。</div>
+        <div class="t-flags"><span class="flag">by + 过去时间</span><span class="flag">by the time</span><span class="flag">before + 过去时间</span></div>
+      </div>
+      <div class="card tense-card">
+        <div class="t-form">⑩ 将来完成时 will have done</div>
+        <div class="t-mean">表示将来的某一时间以前已经完成的动作。</div>
+        <div class="t-ex">I <b>will have done</b> my homework by tomorrow. 明天前我就会完成作业。</div>
+        <div class="t-flags"><span class="flag">by + 将来时间</span><span class="flag">the day after tomorrow</span></div>
+      </div>
+      <div class="card tense-card">
+        <div class="t-form">⑪ 过去将来进行时 would be doing</div>
+        <div class="t-mean">从过去的角度说，将来某一时间点正在进行的动作。</div>
+        <div class="t-ex">I said I <b>would be doing</b> my homework at 8:00 tomorrow. 我说过明天八点我会正在做作业。</div>
+      </div>
+      <div class="card tense-card">
+        <div class="t-form">⑫ 过去将来完成时 would have done</div>
+        <div class="t-mean">从过去的角度说，将来某一时间已经完成的动作。</div>
+        <div class="t-ex">I said I <b>would have done</b> my homework before you opened the door. 我说过会在你开门前做完作业。</div>
+      </div>
+      <div class="card tense-card">
+        <div class="t-form">⑬ 现在完成进行时 have / has been doing</div>
+        <div class="t-mean">从过去某一时刻开始一直持续到现在，可能仍在继续。</div>
+        <div class="t-ex">I <b>have been doing</b> my homework for 2 hours. 我已经做了两个小时作业了。</div>
+        <div class="t-flags"><span class="flag">for + 一段时间</span><span class="flag">since + 时间点</span></div>
+      </div>
+      <div class="card tense-card">
+        <div class="t-form">⑭ 过去完成进行时 had been doing</div>
+        <div class="t-mean">表示从过去某个动作前开始，一直延续到另一过去时刻。</div>
+        <div class="t-ex">I <b>had been doing</b> my homework for 2 hours before you opened the door. 你开门前我已经做了两个小时作业了。</div>
+      </div>
+      <div class="card tense-card">
+        <div class="t-form">⑮ 将来完成进行时 will have been doing</div>
+        <div class="t-mean">表示将来的某一时刻前开始，一直延续到将来的某一时刻。</div>
+        <div class="t-ex">Tomorrow we <b>will have been using</b> Xinjiang cotton for ten years. 明天将是我们使用新疆棉花的第十年。</div>
+        <div class="t-flags"><span class="flag">by + 将来时间</span><span class="flag">tomorrow</span></div>
+      </div>
+      <div class="card tense-card">
+        <div class="t-form">⑯ 过去将来完成进行时 would have been doing</div>
+        <div class="t-mean">从过去的角度说，将来某一时间前已完成并还在持续的动作。</div>
+        <div class="t-ex">They said tomorrow they <b>would have been using</b> Xinjiang cotton for ten years. 他们说，明天将是用新疆棉花的第十年。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 15 被动语态 ===================== -->
+<section class="sec alt" id="sec-passive">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 15 · 被动语态</span>
+      <h2 class="sec-title">被动语态：be + 过去分词</h2>
+      <p class="sec-sub">主动句强调「谁做」，被动句强调「被做」。核心公式只有一条：be + 过去分词（done），be 随着主语和时态变化。</p>
+      <div class="sec-head-line"></div>
+    </div>
+
+    <h3 style="margin:0 0 12px;font-size:17px;font-weight:700">15.1 什么时候用被动 + 怎么转换</h3>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title">什么时候用被动</div>
+        <div class="ex">
+          ① 不知道或不想说「谁做的」：My bike <b>was stolen</b>. 我的自行车被偷了。<br>
+          ② 施动者不重要：English <b>is spoken</b> all over the world. 全世界都说英语。<br>
+          ③ 强调动作承受者：The book <b>was written</b> by her. 这本书是她写的。
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">主动 → 被动三步骤</div>
+        <div class="ex">
+          宾语提前作主语 → 谓语变 be + 过去分词（be 随新主语和时态变）→ 原主语放 by 后（可省略）<br>
+          They <b>clean</b> the room every day.<br>→ The room <b>is cleaned</b> (by them) every day.
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">15.2 各时态被动一览</h3>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col style="width:22%"><col style="width:30%"><col style="width:48%"></colgroup>
+        <thead><tr><th>时态</th><th>被动结构</th><th>例句</th></tr></thead>
+        <tbody>
+          <tr><td>一般现在时</td><td class="en">am / is / are + done</td><td class="en">English <b>is spoken</b> everywhere.</td></tr>
+          <tr><td>一般过去时</td><td class="en">was / were + done</td><td class="en">The room <b>was cleaned</b> yesterday.</td></tr>
+          <tr><td>一般将来时</td><td class="en">will be + done</td><td class="en">The work <b>will be finished</b> tomorrow.</td></tr>
+          <tr><td>现在完成时</td><td class="en">have / has been + done</td><td class="en">The car <b>has been repaired</b>.</td></tr>
+          <tr><td>现在进行时</td><td class="en">am / is / are being + done</td><td class="en">The road <b>is being built</b>.</td></tr>
+          <tr><td>情态动词</td><td class="en">can / must / should + be done</td><td class="en">Homework <b>must be done</b> first.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box"><b>为什么被动一定是 be + 过去分词？</b>be 负责「时态和人称」（am / is / are / was / were / will be / has been…），过去分词负责「被…」的意义——两者分工明确、缺一不可。这是英语把「被动」这个语法含义固化成的一个固定公式。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">15.3 三个常考注意点</h3>
+    <div class="card">
+      <div class="ex">
+        <b>① 不及物动词没有被动</b>：happen / arrive / die 等没有宾语，谈不上「被发生」。<br>
+        <span class="err">✗</span> The accident was happened. → <span class="ok">✓</span> The accident happened.<br>
+        <b>② by 短语可以省略</b>：施动者不重要时直接去掉 by 部分。<br>
+        <b>③ 感官动词被动：be + seen / heard + to do</b>：He <b>was seen to enter</b> the room.（主动是 see sb do，变被动要加回 to）
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 16 虚拟语气 ===================== -->
+<section class="sec" id="sec-subjunctive">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 16 · 虚拟语气</span>
+      <h2 class="sec-title">虚拟语气：与事实相反的假设</h2>
+      <p class="sec-sub">「虚拟」= 说的不是事实：假设、愿望、建议。记住三类 if 虚拟 + wish 愿望 + 建议动词三大用法。</p>
+      <div class="sec-head-line"></div>
+    </div>
+
+    <h3 style="margin:0 0 12px;font-size:17px;font-weight:700">16.1 为什么叫「虚拟」语气</h3>
+    <div class="note-box" style="margin-top:0">
+      语气（mood）表示说话人对动作的态度：<b>陈述语气</b>讲事实、<b>祈使语气</b>下命令、<b>虚拟语气</b>说假设。If I <b>were</b> you… 里「我是你」不是真的，只是假设——所以动词不用 am、用 were，这就是「虚拟」。<b>一句话里出现与事实相反的假设，动词就要用虚拟的变形</b>。
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">16.2 if 虚拟条件句：三种时间</h3>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col style="width:26%"><col style="width:34%"><col style="width:40%"></colgroup>
+        <thead><tr><th>假设与事实相反</th><th>if 从句</th><th>主句</th></tr></thead>
+        <tbody>
+          <tr><td>与现在事实相反</td><td class="en">If + 过去式（be 一律用 were）</td><td class="en">would / could + 动词原形<br>If I <b>were</b> you, I <b>would study</b> harder. 如果我是你，我会更努力。</td></tr>
+          <tr><td>与过去事实相反</td><td class="en">If + had + 过去分词</td><td class="en">would / could + have + 过去分词<br>If I <b>had known</b>, I <b>would have helped</b> you. 我早知道的话就帮你了。</td></tr>
+          <tr><td>与将来可能相反</td><td class="en">If + should / were to + 动词原形</td><td class="en">would / could + 动词原形<br>If it <b>should rain</b> tomorrow, we <b>would stay</b> at home.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box"><b>为什么时间要「往后退一格」？</b>虚拟语气用「更早一格的时态」表示「距离现实更远」：对现在假设用过去式、对过去假设用过去完成式——<b>时态「后退」就是虚拟的标志</b>。所以 be 动词不管主语是谁都一律用 were（were 是「后退」后的形式）。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">16.3 wish 愿望句</h3>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title">wish + 过去式：希望现在不同</div>
+        <div class="ex">I <b>wish</b> I <b>were</b> taller. 我希望我更高。（现在并不高）</div>
+      </div>
+      <div class="card">
+        <div class="card-title">wish + had done：后悔过去</div>
+        <div class="ex">I <b>wish</b> I <b>had studied</b> harder. 我希望当年更努力。（当年没努力）</div>
+      </div>
+      <div class="card">
+        <div class="card-title">wish + would：希望将来</div>
+        <div class="ex">I <b>wish</b> you <b>would</b> stop talking. 我希望你别说了。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">wish 与 hope 的区别</div>
+        <div class="ex"><b>hope</b> 表示「可能实现的希望」，用普通时态：I hope you <b>pass</b> the exam.<br><b>wish</b> 表示「难以实现的愿望」，用虚拟时态。</div>
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700">16.4 建议 / 要求 / 命令：should 可省略</h3>
+    <div class="card">
+      <div class="ex">
+        suggest / advise / order / require / demand + that + 主语 + <b>(should) + 动词原形</b><br>
+        I <b>suggest</b> that he <b>(should) go</b> to bed early. 我建议他早点睡。<br>
+        The teacher <b>ordered</b> that we <b>(should) be</b> quiet. 老师命令我们安静。<br>
+        <span class="err">✗</span> I suggest that he goes. → <span class="ok">✓</span> I suggest that he <b>go</b>.
+      </div>
+    </div>
+    <div class="note-box"><b>为什么 suggest 后用动词原形？</b>这类动词本身就带「主观意愿」，that 从句描述的是「希望发生的事」而不是事实，所以从句用动词原形（虚拟的一种），不管主语是 he 还是 she 都不加 -s。这是固定用法，直接记。</div>
+  </div>
+</section>
+
+<!-- ===================== 17 英文小技巧 ===================== -->
+<section class="sec" id="sec-diffs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 17 · 英文小技巧</span>
+      <h2 class="sec-title">英文小技巧：先掌握这几组</h2>
+      <p class="sec-sub">语法辨析 + 高频口语短句，按英语理论整理、例句对照；之后这里会持续补充更多小技巧。</p>
+      <div class="sec-head-line"></div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card tip-card" id="diff-therebe">
+        <span class="tip-no">01</span>
+        <div class="tip-title">There be 与 have / has</div>
+        <div class="tip-body">
+          <b>理论：</b>There be 表示「某地存在某人/某物」（地点 + 存在）；have / has 表示「某人拥有某物」（所属）。<br>
+          <span class="ok">✓</span> There is a bird in the sky. 天上有只鸟。<br>
+          <span class="ok">✓</span> There are two cars in the street. 街上有两辆车。<br>
+          <span class="ok">✓</span> I have a car. / She has a dog.<br>
+          <span class="err">✗</span> There have a bird. → <span class="ok">✓</span> There is a bird.<br>
+          <b>注意：</b>there be 遵循「就近原则」：There <b>is</b> a pen and two books on the desk.
+        </div>
+      </div>
+      <div class="card tip-card" id="diff-someany">
+        <span class="tip-no">02</span>
+        <div class="tip-title">some 与 any（一些）</div>
+        <div class="tip-body">
+          <b>理论：</b>some 用于<b>肯定句</b>；any 用于<b>否定句和疑问句</b>。但表示「请求 / 建议」的疑问句中用 some（期待肯定回答）。<br>
+          <span class="ok">✓</span> I have some apples.<br>
+          <span class="ok">✓</span> I don&#39;t have any apples.<br>
+          <span class="ok">✓</span> Do you have any questions?<br>
+          <span class="ok">✓</span> Would you like some tea?（建议）<br>
+          <b>补充：</b>any 在肯定句中可表「任何」：Any student can answer.
+        </div>
+      </div>
+      <div class="card tip-card" id="diff-verb">
+        <span class="tip-no">03</span>
+        <div class="tip-title">谓语动词与非谓语</div>
+        <div class="tip-body">
+          <b>理论：</b>一个简单句<b>只有一个谓语动词</b>；其他动作必须用非谓语形式：doing / to do / done。<br>
+          <b>doing</b>（喜欢 / 习惯）：like, enjoy, finish + doing → I like eating bananas.<br>
+          <b>to do</b>（打算 / 目的，还没做）：want, decide, hope + to do → I decide to eat bananas.<br>
+          <b>go + doing</b>（运动）：go swimming / shopping；<b>play</b> + 球类 / 乐器 / 游戏：play basketball, play the piano.<br>
+          <span class="err">✗</span> I enjoy to read. → <span class="ok">✓</span> I enjoy reading.
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 12px;font-size:17px;font-weight:700" id="sec-oral-herethere">口语 01 · here / there 全家桶</h3>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col style="width:24%"><col style="width:34%"><col style="width:42%"></colgroup>
+        <thead><tr><th>词组</th><th>意思</th><th>什么时候说</th></tr></thead>
+        <tbody>
+          <tr><td class="en">Here we go.</td><td>开始吧 / 要开始了</td><td>开始做某事、出发前说</td></tr>
+          <tr><td class="en">There we go.</td><td>成了 / 结束了</td><td>事情完成、结束时说；也可表「这就对了」</td></tr>
+          <tr><td class="en">Here we are.</td><td>我们到了（有意识地到达）</td><td>明确知道到目的地了</td></tr>
+          <tr><td class="en">There we are.</td><td>（也）我们到了 / 原来在这儿</td><td>偏口语，常指不经意地发现、或把事情办完了</td></tr>
+          <tr><td class="en">Here you go.</td><td>给你（口语、轻松）</td><td>把东西递到对方手里，熟人之间常用</td></tr>
+          <tr><td class="en">Here you are.</td><td>给您（稍正式、礼貌）</td><td>服务 / 正式场景；两者都表「给你」，差别只在语气</td></tr>
+          <tr><td class="en">There you are.</td><td>原来你在这里</td><td>终于找到某人时说</td></tr>
+          <tr><td class="en">There you go.</td><td>这就对了 / 你自己拿 / 你做到了</td><td>夸奖、肯定对方；或东西在那边让对方自己取</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box"><b>为什么都是 here / there + we / you？</b>here 站在「说话人自己这边」（近处、开始、递到你手里），there 站在「对方 / 远处」（完成、对方那里、找到了）。这些是口语固定短语，别拆开逐词理解，当成一个整体来记。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-oral-questions">口语 02 · 问句六兄弟</h3>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col style="width:16%"><col style="width:26%"><col style="width:32%"><col style="width:26%"></colgroup>
+        <thead><tr><th>开头</th><th>问什么</th><th>例句</th><th>语气</th></tr></thead>
+        <tbody>
+          <tr><td class="en">Are you...?</td><td>身份 / 状态 / 正在做的事</td><td class="en">Are you a teacher?<br>Are you tired?<br>Are you eating an apple?</td><td>中性询问</td></tr>
+          <tr><td class="en">Do you...?</td><td>习惯、经常做的动作</td><td class="en">Do you do exercise every day?</td><td>问习惯</td></tr>
+          <tr><td class="en">Can you...?</td><td>能力 / 能不能（直接、口语）</td><td class="en">Can you dance?</td><td>直白，朋友间自然</td></tr>
+          <tr><td class="en">Could you...?</td><td>礼貌的委婉请求</td><td class="en">Could you pass me the water?</td><td>更客气</td></tr>
+          <tr><td class="en">Will you...?</td><td>强调意愿（较直接）</td><td class="en">Will you come to the party?</td><td>问「愿意吗」</td></tr>
+          <tr><td class="en">Would you...?</td><td>超级礼貌的邀请 / 提供服务</td><td class="en">Would you like a cup of coffee?</td><td>最客气</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box"><b>为什么从 are 到 would 越来越客气？</b>are / do 只是「询问事实」；can 直接问能力；could / would 用的是<b>过去式</b>——时态往后退一格、距离感拉远，就显得更委婉礼貌（和虚拟语气同理）。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-oral-have">口语 03 · have：抓在手里 · 不得不 · 问作业</h3>
+    <div class="grid g3">
+      <div class="card">
+        <div class="card-title">have：抓在手里 / 正在经历</div>
+        <div class="ex">I <b>have</b> a pen. 我有一支笔。<br>I <b>have</b> a cold. 我感冒了。<br>We <b>have</b> a good time. 我们玩得很开心。<br><b>Do you have</b> a ...? 你有……吗？</div>
+      </div>
+      <div class="card">
+        <div class="card-title">have to：不得不（被现实推着）</div>
+        <div class="ex">We <b>have to</b> go now. 我们得走了。<br>I <b>have to</b> work. 我得上班了。<br><b>对比：</b>have to = 外部要求逼着做（必须）；want to = 自己想做（渴望）：I <b>want to</b> go out. 我想出去玩。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">did 与 have：问作业怎么说</div>
+        <div class="ex"><b>Did</b> you <b>finish</b> your homework? 你（昨天）做没做作业？→ 问「做没做」这个动作<br><b>Have</b> you <b>finished</b> your homework? 作业写完了没有？→ 问「现在完成没有」这个状态</div>
+      </div>
+    </div>
+    <div class="note-box"><b>为什么 did 和 have 问出来不一样？</b>一般过去时（did）只关心「过去有没有发生」；现在完成时（have done）关心「现在的结果」——finished 表示「已经做完、现在处于完成状态」。所以问「写没写」用 Did，问「写完没」用 Have ... finished。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-oral-ft">口语 04 · for 与 to：送东西、写信</h3>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title">for：还没送到 · 主观打算（画饼）</div>
+        <div class="ex">I bought a gift <b>for</b> you. 我给你买了个礼物。（还没给 / 计划给你）<br>This letter is <b>for</b> you. 这封信是写给你的。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">to：已送到 · 指向接收方（执行）</div>
+        <div class="ex">I gave the gift <b>to</b> you. 我把礼物给你了。（已经到你手上）<br>I sent the letter <b>to</b> you. 我把信寄给你了。</div>
+      </div>
+    </div>
+    <div class="note-box"><b>为什么 for 是「画饼」、to 是「执行」？</b>for 表示「朝向、为了某人的目的」，动作还没落到对方身上；to 表示「到达、交给对方」，动作已经完成或直接指向接收方。判断法：东西已经到对方手里用 to，只是「为了对方、还没给」用 for。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-oral-short">口语 05 · 高频口语短句速记</h3>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title">状态与情绪</div>
+        <div class="ex">I gotta go. 我得走了。<br>I&#39;m dying to go out. 我想出去玩（超想）。<br>I&#39;m at ... 我在……（I&#39;m at home. 我在家。）<br>I&#39;m in a hurry. 我赶时间。<br>It&#39;s ok. 没事 / 没关系。<br>Not much. 没什么，老样子。<br>I see. / I got it. 我明白了。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">拒绝与回应</div>
+        <div class="ex">I&#39;m okay. 我不要（就这样挺好）。<br>I&#39;m good. 我也不要。<br>No way. 不行。<br>Not yet. 还没。<br>It&#39;s up to you. / Up to you. 你决定。<br>As you like. 随便你。<br>You are the boss. 你说了算。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">请求与客套</div>
+        <div class="ex">Stay out of it. 你别管。<br>Mind if I sit? 介意我坐下吗？<br>Mind if I ask why? 能问问为什么吗？<br>Hold on. 等一等。<br>Go ahead. 继续 / 请便。<br>No problem. 没问题。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">短句大杂烩</div>
+        <div class="ex">Watch out! 小心！<br>Come on! 快点 / 拜托。<br>Calm down. 冷静。<br>Let go. 放手。<br>Let it go. 随它去吧。<br>Cut it out. 省省吧。<br>It&#39;s on me. 我请客。<br>It&#39;s a deal. 一言为定。<br>Give me a break. 饶了我吧。<br>Time flies. 时间过得真快。<br>Pretty good. 挺好的。<br>I mean it. 我认真的。<br>Same old. 老样子。<br>Piece of cake. 小菜一碟。<br>I hope so. 希望如此。<br>I quit. 我不干了。<br>Does he know? 他知道吗？<br>That&#39;s good, isn&#39;t it? 挺好的，不是吗？</div>
+      </div>
+    </div>
+    <div class="note-box"><b>三个超实用提醒：</b>① <b>gotta = got to</b> 的口语缩略（I gotta go = I have to go）；② <b>I&#39;m good / I&#39;m okay</b> 在服务场景常表示「我不要 / 不用了」（I&#39;m good, thanks. 不用了，谢谢）；③ <b>good luck</b> 不一定是祝福——语气冷淡时可能是「呵呵，祝你好运」；<b>Good for you</b> 也一样，可表「对你有好处」，也可阴阳怪气「你开心就好」。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-oral-get">口语 06 · get it / got it：我明白了</h3>
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col style="width:22%"><col style="width:36%"><col style="width:42%"></colgroup>
+        <thead><tr><th>说法</th><th>侧重</th><th>例句</th></tr></thead>
+        <tbody>
+          <tr><td class="en">I get it.</td><td>「理解动作」：刚懂 / 正在懂，经解释才明白</td><td class="en">Oh, I get it now! 哦，我现在懂了！<br>I don&#39;t get this joke. 我没 get 到笑点。</td></tr>
+          <tr><td class="en">Got it.</td><td>「理解结果」：已懂 / 收到指令</td><td class="en">Got it, I&#39;ll handle it. 收到，我来处理。<br>Got it, no problem. 搞定，没问题。</td></tr>
+          <tr><td class="en">You get it?</td><td>反问对方：明白了吗？（口语）</td><td class="en">You get it? 没问题吧？<br>回答别人请求时也可说 You got it. 交给我。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box"><b>为什么 get it 是「懂」、got it 是「收到」？</b>get it 用一般现在时，描述「理解正在进行」（现在懂了）；got it 用过去式 / 口语完成式，表示「这个信息已经进脑子里了」（搞定、收到）——所以老师讲完知识点问学生用 get，接任务回复用 got。</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-oral-words">口语 07 · 易混小词与句型速记</h3>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title">nice / good / fine / well</div>
+        <div class="ex"><b>nice</b> 外表 / 印象好：a nice dress 漂亮的裙子<br><b>good</b> 内在 / 本质好：a good person 好人<br><b>fine</b> 身体 / 状态好：I&#39;m fine. 我很好。<br><b>well</b> 能力好（副词）/ 健康：She sings well. 她唱得好。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">keep it up vs keep going</div>
+        <div class="ex"><b>keep it up</b> 顺境中继续加油：Keep it up! 保持住！<br><b>keep going</b> 逆境中别放弃：Keep going! 坚持下去！</div>
+      </div>
+      <div class="card">
+        <div class="card-title">take：服用 / 摄入</div>
+        <div class="ex">吃药用 <b>take</b>，不用 eat / drink：Take medicine.<br>Take the pills three times a day. 一天吃三次药。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">want to：想要做（句型）</div>
+        <div class="ex">主语 + <b>want to</b> + 动词原形：I want to <b>eat that</b>.（那个，远）<br>I want to <b>eat this</b>.（这个，近）</div>
+      </div>
+    </div>
+    <div class="note-box"><b>一句提醒：</b>break a leg 不是「打断腿」，而是「祝你好运」（演员上台前的祝福）；the die is cast 木已成舟，已成定局；What are you up to? = What are you doing? 你在忙什么；Look how smart I am! 看我多聪明！（感叹句：Look how + 句子）</div>
+
+    <h3 style="margin:30px 0 12px;font-size:17px;font-weight:700" id="sec-oral-pron">口语 08 · 方位词轻读顺口溜</h3>
+    <div class="card">
+      <div class="ex">
+        这里 <b>here</b> 不能吐，那里 <b>there</b> 也不能吐，里面 <b>in</b> 不能吐，外面 <b>out</b> 也不能吐，楼上 <b>upstairs</b> 楼下 <b>downstairs</b> 不能吐，国外 <b>abroad</b> 不能吐，连家里 <b>home</b> 也不能吐——实在想吐，就去医院看看，<b>go to hospital</b>。<br><br>
+        <b>原理：</b>这些高频方位 / 地点词在口语里通常<b>轻读、快速带过</b>，重音落在句子里真正重要的实义词上（Go home 的 home 自然带过，不说成 Go hoooome）。顺口溜帮你记住：这些词别读得又重又拖。
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== 18 必备技巧 ===================== -->
+<section class="sec alt" id="sec-tips">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">PART 18 · 进阶</span>
+      <h2 class="sec-title">必备技巧与常见错误</h2>
+      <p class="sec-sub">这些是你笔记之外、零基础最容易踩的坑和最高效的学习方法，建议反复看。</p>
+      <div class="sec-head-line"></div>
+    </div>
+    <div class="grid g2">
+      <div class="card tip-card" id="tip1">
+        <span class="tip-no">01</span>
+        <div class="tip-title">do / does / did：否定句和疑问句的「帮手」</div>
+        <div class="tip-body">
+          一般现在时的否定句和疑问句要请 <b>do / does</b> 帮忙；<b>does / did</b> 出现后，实义动词必须用<b>原形</b>。<br>
+          <span class="ok">✓</span> I like tea. → I <b>don&#39;t</b> like tea. / <b>Do</b> you like tea?<br>
+          <span class="ok">✓</span> She likes tea. → She <b>doesn&#39;t</b> like tea. / <b>Does</b> she like tea?（likes 还原为 like）<br>
+          <span class="ok">✓</span> He went home. → He <b>didn&#39;t go</b> home. / <b>Did</b> he <b>go</b> home?
+        </div>
+      </div>
+      <div class="card tip-card" id="tip2">
+        <span class="tip-no">02</span>
+        <div class="tip-title">第三人称单数：动词要加 -s / -es</div>
+        <div class="tip-body">
+          一般现在时，主语是 he / she / it（或单个人 / 物）时，动词要加 -s 或 -es。<br>
+          like → <b>likes</b> · go → <b>goes</b> · watch → <b>watches</b> · study → <b>studies</b>（辅音 + y 变 ies）<br>
+          <span class="err">✗</span> He like apples. → <span class="ok">✓</span> He <b>likes</b> apples.
+        </div>
+      </div>
+      <div class="card tip-card" id="tip3">
+        <span class="tip-no">03</span>
+        <div class="tip-title">名词复数：规则 + 不规则</div>
+        <div class="tip-body">
+          一般加 <b>-s</b>（books）；以 -s / -x / -ch / -sh 结尾加 <b>-es</b>（boxes, watches）；辅音字母 + y → <b>-ies</b>（city → cities）。<br>
+          不规则要背：child → <b>children</b> · man → <b>men</b> · woman → <b>women</b> · foot → <b>feet</b> · tooth → <b>teeth</b> · mouse → <b>mice</b>
+        </div>
+      </div>
+      <div class="card tip-card" id="tip4">
+        <span class="tip-no">04</span>
+        <div class="tip-title">过去式 -ed 的三种读音</div>
+        <div class="tip-body">
+          清辅音后读 <b>/t/</b>：walked, helped<br>
+          元音或浊辅音后读 <b>/d/</b>：played, lived, opened<br>
+          t / d 之后读 <b>/ɪd/</b>：wanted, needed
+        </div>
+      </div>
+      <div class="card tip-card" id="tip5">
+        <span class="tip-no">05</span>
+        <div class="tip-title">情态动词后接动词原形</div>
+        <div class="tip-body">
+          can / may / must / should 后面永远用<b>动词原形</b>。<br>
+          I can <b>swim</b>. · You must <b>go</b>. · He can <b>play</b> the guitar.<br>
+          <span class="err">✗</span> He can plays. → <span class="ok">✓</span> He can play.
+        </div>
+      </div>
+      <div class="card tip-card" id="tip6">
+        <span class="tip-no">06</span>
+        <div class="tip-title">There be 句型的「就近原则」</div>
+        <div class="tip-body">
+          be 动词与<b>最近</b>的名词保持一致。<br>
+          There <b>is</b> a pen and two books on the desk.<br>
+          There <b>are</b> two books and a pen on the desk.
+        </div>
+      </div>
+      <div class="card tip-card" id="tip7">
+        <span class="tip-no">07</span>
+        <div class="tip-title">频率副词的位置</div>
+        <div class="tip-body">
+          <b>be 动词之后</b>：She is <b>always</b> late.<br>
+          <b>实义动词之前</b>：I <b>always</b> get up early. · He <b>often</b> plays football.<br>
+          常用频率副词（从高到低）：always → usually → often → sometimes → hardly ever → never
+        </div>
+      </div>
+      <div class="card tip-card" id="tip8">
+        <span class="tip-no">08</span>
+        <div class="tip-title">人称顺序：先说别人，后说自己</div>
+        <div class="tip-body">
+          英语习惯按「第二人称 → 第三人称 → 第一人称」排列。<br>
+          <b>you and I</b> · <b>Tom and I</b> · <b>you, he and I</b><br>
+          <span class="err">✗</span> I and Tom. → <span class="ok">✓</span> Tom and I.
+        </div>
+      </div>
+      <div class="card tip-card" id="tip9">
+        <span class="tip-no">09</span>
+        <div class="tip-title">常见「中式英语」纠正</div>
+        <div class="tip-body">
+          <span class="err">✗</span> I very like it. → <span class="ok">✓</span> I like it <b>very much</b>.（very 不能直接修饰动词）<br>
+          <span class="err">✗</span> How to say this? → <span class="ok">✓</span> How <b>do you say</b> this?<br>
+          <span class="err">✗</span> Open the light. → <span class="ok">✓</span> <b>Turn on</b> the light.（开灯）<br>
+          <span class="err">✗</span> I go to school by foot. → <span class="ok">✓</span> <b>on foot</b>
+        </div>
+      </div>
+      <div class="card tip-card" id="tip10">
+        <span class="tip-no">10</span>
+        <div class="tip-title">高效学习建议</div>
+        <div class="tip-body">
+          ① 用<b>音标拼读</b>记单词，不要死记字母顺序；<br>
+          ② <b>影子跟读</b>（shadowing）：跟着录音模仿语调，练美音就模仿美式材料；<br>
+          ③ <b>词块记忆</b>：背 get up / go to school 这样的完整词组，而不是孤立单词；<br>
+          ④ 每天 <b>15 分钟</b>听说输入，比一周一次 2 小时更有效。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 页脚 ===================== -->
+<footer class="footer">
+  <div class="wrap">
+    零基础英语语法大全 · 整理自你的英语语法笔记 ｜ 供教学复习使用
+  </div>
+</footer>
+
+<button id="toTop" type="button" title="回到顶部" aria-label="回到顶部">↑</button>
+<div id="ttsTip" class="tts-tip" role="tooltip" aria-hidden="true"><span class="tts-tip-word"></span><span class="tts-tip-ipa"></span></div>
+
+<script>
+(function(){
+  'use strict';
+
+  function safe(fn){ try{ fn(); }catch(e){ if(window.console && console.error) console.error(e); } }
+
+  /* ---------- 美音发音：包裹单词 + hover/click 朗读 ---------- */
+  function initTTS(){
+    var synth = window.speechSynthesis || null;
+    var voice = null;
+    /* 排除 macOS 的搞怪/角色音色（如排第一位的 Albert），否则会读出机械怪声 */
+    var NOVELTY = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Fred|Good News|Jester|Junior|Organ|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley)(\s*\(|$)/i;
+    function pickVoice(){
+      var vs = synth.getVoices() || [];
+      if(!vs.length) return;
+      var best = null, bestScore = -1;
+      for(var i=0;i<vs.length;i++){
+        var v = vs[i], name = v.name || '', lang = (v.lang || '').toLowerCase().replace('_','-');
+        if(lang.indexOf('en') !== 0) continue;
+        if(NOVELTY.test(name)) continue;
+        var score = (lang === 'en-us') ? 20 : 5;
+        if(/Microsoft/i.test(name) && /Natural/i.test(name)) score += 60;
+        if(/Microsoft.*(Aria|Ava|Jenny|Emma|Ana|Michelle|Ava Multilingual)/i.test(name)) score += 20;
+        if(/Google US English/i.test(name)) score += 50;
+        if(/^Samantha$/i.test(name)) score += 45;
+        if(/^(Ava|Allison|Zoe|Susan|Serena|Alex|Victoria)$/i.test(name)) score += 30;
+        if(/^Microsoft (Zira|David|Mark|Hazel|George)/i.test(name)) score += 25;
+        if(v.localService) score += 3;
+        if(score > bestScore){ bestScore = score; best = v; }
+      }
+      voice = best;
+    }
+    if(synth){
+      pickVoice();
+      if(synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice);
+      else if('onvoiceschanged' in synth) synth.onvoiceschanged = pickVoice;
+    }
+
+    var skipTags = {SCRIPT:1, STYLE:1, NOSCRIPT:1, TEXTAREA:1, INPUT:1, PRE:1, CODE:1};
+    var SKIP_SEL = '.tts-word,.ipa,[data-no-tts],a,button,.topnav,#sideTree,svg';
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        var v = n.nodeValue;
+        if(!v || !/[A-Za-z]/.test(v)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if(!p) return NodeFilter.FILTER_REJECT;
+        if(skipTags[p.tagName.toUpperCase()]) return NodeFilter.FILTER_REJECT;
+        if(p.closest(SKIP_SEL)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    for(var i=0;i<nodes.length;i++){
+      var t = nodes[i].nodeValue;
+      if(!/[A-Za-z]/.test(t)) continue;
+      var sp = document.createElement('span');
+      sp.innerHTML = t.replace(/([A-Za-z]+(?:['’\-][A-Za-z]+)*)/g, '<span class="tts-word">$1</span>');
+      nodes[i].parentNode.replaceChild(sp, nodes[i]);
+    }
+
+    var last = '', speakSeq = 0;
+    var FIX = {'a':'uh','an':'uhn'};
+    var LETTER = {a:'ay',b:'bee',c:'see',d:'dee',e:'ee',f:'eff',g:'gee',h:'aitch',i:'eye',j:'jay',k:'kay',l:'el',m:'em',n:'en',o:'oh',p:'pee',q:'cue',r:'are',s:'ess',t:'tee',u:'you',v:'vee',w:'double you',x:'ex',y:'why',z:'zee'};
+    var LETTER_IPA = {a:'eɪ',b:'bi',c:'si',d:'di',e:'i',f:'ɛf',g:'dʒi',h:'eɪtʃ',i:'aɪ',j:'dʒeɪ',k:'keɪ',l:'ɛl',m:'ɛm',n:'ɛn',o:'oʊ',p:'pi',q:'kju',r:'ɑr',s:'ɛs',t:'ti',u:'ju',v:'vi',w:'ˈdʌbəl ju',x:'ɛks',y:'waɪ',z:'zi'};
+    var IPA_DICT={"a":"ə","about":"əˈbaʊt","abroad":"əˈbrɔd","accident":"ˈæksədənt","act":"ækt","action":"ˈækʃən","adj":"ˈædʒɪktɪv","adjective":"ˈædʒɪktɪv","adv":"ˈædvərb","adverb":"ˈædvərb","adverbial":"ædˈvərbiəl","advice":"ədˈvaɪs","advise":"ədˈvaɪz","after":"ˈæftər","age":"eɪdʒ","ago":"əˈgoʊ","ahead":"əˈhɛd","alas":"əˈlæs","all":"ɔl","alone":"əˈloʊn","already":"ɔˈrɛdi","although":"ˌɔlˈðoʊ","always":"ˈɔlˌweɪz","am":"æm","amn't":"ˈæmənt","an":"ən","and":"ənd","another":"əˈnəðər","answer":"ˈænsər","any":"ˈɛni","anybody":"ˈɛnibədi","anyone":"ˈɛniˌwən","anything":"ˈɛniˌθɪŋ","apple":"ˈæpəl","apples":"ˈæpəlz","appositive":"əˈpɑzətɪv","are":"ər","aren't":"ˈɑrənt","arrive":"əraɪv","art":"ɑrt","article":"ˈɑrtɪkəl","as":"ɛz","ask":"æsk","at":"æt","attribute":"əˈtrɪˌbjut","away":"əˈweɪ","b":"bi","babies":"ˈbeɪbiz","baby":"ˈbeɪbi","bad":"bæd","badly":"ˈbædli","bananas":"bəˈnænəz","basketball":"ˈbæskətˌbɔl","be":"bi","beautiful":"ˈbjutəfəl","because":"bɪˈkəz","become":"bɪˈkəm","bed":"bɛd","been":"bɪn","before":"ˌbiˈfɔr","beijing":"ˌbeɪˈʒɪŋ","being":"biɪŋ","bell":"bɛl","best":"bɛst","better":"ˈbɛtər","big":"bɪg","bigger":"ˈbɪgər","biggest":"ˈbɪgəst","bike":"baɪk","billion":"ˈbɪljən","bird":"bərd","birds":"bərdz","black":"blæk","book":"bʊk","books":"bʊks","bored":"bɔrd","boring":"ˈbɔrɪŋ","boss":"bɔs","both":"boʊθ","bought":"bɔt","box":"bɑks","boxes":"ˈbɑksɪz","boy":"bɔɪ","bread":"brɛd","break":"breɪk","breakfast":"ˈbrɛkfəst","bring":"brɪŋ","broken":"ˈbroʊkən","built":"bɪlt","bus":"bəs","buses":"ˈbəsɪz","but":"bət","buy":"baɪ","by":"baɪ","bye":"baɪ","c":"si","cake":"keɪk","call":"kɔl","calm":"kɑm","came":"keɪm","can":"kən","can't":"kænt","car":"kɑr","care":"kɛr","careful":"ˈkɛrfəl","carefully":"ˈkɛrfəli","cars":"kɑz","cast":"kæst","cat":"kæt","ch":"tʃ","chess":"tʃɛs","child":"tʃaɪld","children":"ˈtʃɪldrən","china":"ˈtʃaɪnə","chinese":"tʃaɪˈniz","cities":"ˈsɪtiz","city":"ˈsɪti","class":"klæs","classmates":"ˈklæsˌmeɪts","classroom":"ˈklæsˌrum","clean":"klin","cleaned":"klind","clever":"ˈklɛvər","clothes":"kloʊðz","coffee":"ˈkɔfi","cold":"koʊld","colder":"ˈkoʊldər","come":"kəm","comes":"kəmz","complement":"ˈkɑmpləmənt","conj":"kənˈdʒʌŋkʃən","conjunction":"kənˈdʒəŋkʃən","cotton":"ˈkɔtən","could":"kʊd","cream":"krim","cross":"krɔs","crossing":"ˈkrɔsɪŋ","cup":"kəp","cut":"kət","d":"di","dance":"dæns","dancing":"ˈdænsɪŋ","danger":"ˈdeɪndʒər","dangerous":"ˈdeɪndʒərəs","day":"deɪ","deal":"dil","decide":"ˌdɪˈsaɪd","deer":"dɪr","demand":"dɪˈmænd","desk":"dɛsk","did":"dɪd","didn't":"ˈdɪdənt","die":"daɪ","dinner":"ˈdɪnər","do":"du","doctor":"ˈdɔktər","does":"dʌz","doesn't":"ˈdəzənt","dog":"dɔg","dogs":"dɔgz","doing":"duɪŋ","don't":"doʊnt","done":"dən","door":"dɔr","down":"daʊn","downstairs":"ˈdaʊnˈstɛrz","dr":"ˈdɑktər","dress":"drɛs","drink":"drɪŋk","dying":"daɪɪŋ","dz":"dz","e":"i","each":"itʃ","early":"ˈərli","earth":"ərθ","easily":"ˈizəli","easy":"ˈizi","eat":"it","eating":"ˈitɪŋ","ed":"d","eight":"eɪt","eighteen":"ˈeɪˈtin","eighth":"eɪθ","either":"ˈiðər","eleven":"ˈilɛvən","end":"ɛnd","english":"ˈɪŋlɪʃ","enjoy":"ˌɛnˈdʒɔɪ","enter":"ˈɛnər","er":"ər","es":"ɛs","est":"ɛst","european":"ˌjʊrəˈpiən","ever":"ˈɛvər","every":"ˈɛvəri","everybody":"ˈɛvriˌbɑdi","everyone":"ˈɛvriˌwən","everything":"ˈɛvriˌθɪŋ","everywhere":"ˈɛvriˌwɛr","exam":"ɪgˈzæm","exercise":"ˈɛksərˌsaɪz","eyes":"aɪz","f":"ɛf","f-v":"ˈɛf ˈvi","fact":"fækt","far":"fɑr","farther":"ˈfɑrðər","fast":"fæst","faster":"ˈfæstər","fe":"feɪ","feel":"fil","feet":"fit","few":"fju","fifteen":"ˈfɪfˈtin","fifth":"fɪθ","find":"faɪnd","fine":"faɪn","finish":"ˈfɪnɪʃ","finished":"ˈfɪnɪʃt","first":"fərst","fish":"fɪʃ","five":"faɪv","fiveth":"ˈfɪfθ","flies":"flaɪz","floor":"flɔr","flowers":"flaʊərz","fluently":"ˈfluəntli","food":"fud","foot":"fʊt","football":"ˈfʊtˌbɔl","for":"fər","four":"fɔr","fourteen":"ˌfɔrˈtin","fourth":"fɔrθ","friend":"frɛnd","friendly":"ˈfrɛndli","fu":"fu","ful":"fəl","fun":"fən","further":"ˈfərðər","g":"dʒi","gave":"geɪv","gentle":"ˈdʒɛnəl","gently":"ˈdʒɛntli","get":"gɪt","gets":"gɪts","gift":"gɪft","girl":"gərl","give":"gɪv","glass":"glæs","glasses":"ˈglæsɪz","go":"goʊ","goes":"goʊz","going":"goʊɪŋ","gone":"gɔn","good":"gʊd","got":"gɑt","gotta":"ˈgɑtə","grammar":"ˈgræmər","grew":"gru","grow":"groʊ","guitar":"gɪˈtɑr","h":"eɪtʃ","had":"hæd","hair":"hɛr","half":"hæf","handle":"ˈhændəl","happen":"ˈhæpən","happened":"ˈhæpənd","happier":"ˈhæpiər","happiest":"ˈhæpiəst","happily":"ˈhæpəli","happiness":"ˈhæpinəs","happy":"ˈhæpi","hard":"hɑrd","harder":"ˈhɑrdər","hardly":"ˈhɑrdli","has":"həz","have":"hæv","he":"hi","he's":"hiz","health":"hɛlθ","hear":"hir","heard":"hərd","heavy":"ˈhɛvi","hello":"hɛˈloʊ","help":"hɛlp","helped":"hɛlpt","her":"hər","here":"hir","hers":"hərz","herself":"hərˈsɛlf","hi":"haɪ","hiking":"ˈhaɪkɪŋ","him":"ɪm","himself":"hɪmˈsɛlf","his":"hɪz","hobby":"ˈhɑbi","hold":"hoʊld","home":"hoʊm","homework":"ˈhoʊmˌwərk","honest":"ˈɑnəst","hoooome":"hoʊm","hope":"hoʊp","hospital":"ˈhɑˌspɪtəl","hot":"hɑt","hotter":"ˈhɑtər","hour":"aʊər","hours":"aʊərz","house":"haʊs","how":"haʊ","hundred":"ˈhənərd","hundreds":"ˈhənərdz","hurry":"ˈhəri","hurt":"hərt","i":"aɪ","i'd":"aɪd","i'll":"aɪl","i'm":"əm","ice":"aɪs","ie":"aɪ","ied":"id","ier":"iər","ies":"iz","if":"ɪf","ily":"əli","im":"ɪm","important":"ˌɪmˈpɔrtənt","impossible":"ˌɪmˈpɑsəbəl","in":"ɪn","information":"ˌɪnˌfɔrˈmeɪʃən","ing":"ɪŋ","int":"ˌɪntərˈdʒɛkʃən","interested":"ˈɪntəˌrɛstɪd","interesting":"ˈɪntəˌrɛstɪŋ","interjection":"ˌɪntərˈdʒɛkʃən","ipa":"ˌaɪ pi ˈeɪ","is":"ɪz","isn't":"ˈɪzənt","it":"ɪt","it's":"ɪts","its":"ɪts","itself":"ˌɪtˈsɛlf","j":"dʒeɪ","jim":"dʒɪm","joke":"dʒoʊk","ju":"dʒu","just":"dʒɪst","k":"keɪ","k-g":"ˈkeɪ ˈdʒi","keep":"kip","knife":"naɪf","knives":"naɪvz","knocking":"ˈnɑkɪŋ","know":"noʊ","knowledge":"ˈnɑlɪdʒ","known":"noʊn","kung":"kəŋ","l":"ɛl","last":"læst","late":"leɪt","le":"lə","leaf":"lif","learn":"lərn","least":"list","leaves":"livz","left":"lɛft","leg":"lɛg","lend":"lɛnd","less":"lɛs","lesson":"ˈlɛsən","let":"lɛt","letter":"ˈlɛtər","lie":"laɪ","light":"laɪt","like":"laɪk","liked":"laɪkt","likes":"laɪks","liking":"ˈlaɪkɪŋ","lingling":"ˈlɪŋlɪŋ","listen":"ˈlɪsən","listens":"ˈlɪsənz","little":"ˈlɪtəl","lived":"lɪvd","lives":"lɪvz","lock":"lɑk","locking":"ˈlɑkɪŋ","long":"lɔŋ","look":"lʊk","looks":"lʊks","love":"ləv","loves":"ləvz","luck":"lək","lunch":"ləntʃ","ly":"laɪ","lying":"laɪɪŋ","m":"ɛm","made":"meɪd","make":"meɪk","man":"mæn","many":"ˈmɛni","map":"mæp","math":"mæθ","mathematics":"ˌmæθəˈmætɪks","may":"meɪ","me":"mi","mean":"min","medicine":"ˈmɛdəsən","men":"mɛn","ment":"mənt","met":"mɛt","mice":"maɪs","might":"maɪt","milk":"mɪlk","million":"ˈmɪljən","millions":"ˈmɪljənz","mind":"maɪnd","mine":"maɪn","mis":"mɪs","misunderstand":"ˌmɪsəndərˈstænd","moment":"ˈmoʊmənt","money":"ˈməni","month":"mənθ","mood":"mud","moon":"mun","more":"mɔr","morning":"ˈmɔrnɪŋ","most":"moʊst","mother":"ˈməðər","mouse":"maʊs","move":"muv","movement":"ˈmuvmənt","movie":"ˈmuvi","mr":"ˈmɪstər","much":"mətʃ","music":"mˈjuzɪk","must":"məst","my":"maɪ","myself":"ˌmaɪˈsɛlf","n":"ɛn","near":"nɪr","needed":"ˈnidɪd","neighbor":"ˈneɪbər","neither":"ˈniðər","ness":"nɛs","never":"ˈnɛvər","new":"nu","news":"nuz","next":"nɛkst","nice":"nis","nine":"naɪn","nineteen":"ˈnaɪnˈtin","nineteenth":"ˈnaɪnˈtinθ","ninetieth":"ˈnaɪntiɪθ","ninety":"ˈnaɪnti","ninety-eight":"ˌnaɪnti ˈeɪt","ninety-nine":"ˌnaɪnti ˈnaɪn","ninth":"naɪnθ","no":"noʊ","nobody":"ˈnoʊˌbɑˌdi","nor":"nɔr","not":"nɑt","nothing":"ˈnəθɪŋ","noun":"naʊn","now":"naʊ","num":"ˈnumərəl","numeral":"ˈnumərəl","o":"oʊ","object":"ˈɑbdʒɛkt","of":"əv","often":"ˈɔfən","oh":"oʊ","ok":"ˈoʊˈkeɪ","okay":"ˌoʊˈkeɪ","old":"oʊld","on":"ɔn","once":"wəns","one":"wən","one-way":"ˈwənˈweɪ","oneself":"ˌwənˈsɛlf","only":"ˈoʊnli","oops":"ups","open":"ˈoʊpən","opened":"ˈoʊpənd","or":"ər","order":"ˈɔrdər","ordered":"ˈɔrdərd","other":"ˈəðər","our":"ɑr","ours":"ɑrz","ourselves":"ɑrˈsɛlvz","ous":"əs","out":"aʊt","outside":"ˈaʊtˈsaɪd","over":"ˈoʊvər","p":"pi","p-b":"ˈpi ˈbi","paper":"ˈpeɪpər","park":"pɑrk","part":"pɑrt","party":"ˈpɑrti","pass":"pæs","past":"pæst","pen":"pɛn","people":"ˈpipəl","permits":"ˈpərˌmɪts","permitting":"pərˈmɪtɪŋ","person":"ˈpərsən","photo":"ˈfoʊˌtoʊ","photos":"ˈfoʊˌtoʊz","physics":"ˈfɪzɪks","piano":"piˈænə","pianos":"piˈænəz","picture":"ˈpɪktʃər","piece":"pis","pills":"pɪlz","plan":"plæn","planning":"ˈplænɪŋ","play":"pleɪ","played":"pleɪd","plays":"pleɪz","please":"pliz","police":"pəˈlis","possible":"ˈpɑsəbəl","potato":"pəˈteɪˌtoʊ","potatoes":"pəˈteɪtoʊz","predicate":"ˈprɛdɪkət","predicative":"ˈprɛdɪkətɪv","prep":"ˌprɛpəˈzɪʃən","preposition":"ˌprɛpəˈzɪʃən","present":"ˈprɛzənt","pretty":"ˈprɪti","problem":"ˈprɑbləm","pron":"ˈproʊnaʊn","pronoun":"ˈproʊnaʊn","put":"pʊt","q":"kju","quarter":"kˈwɔrtər","questions":"kˈwɛstʃənz","quick":"kwɪk","quickly":"kˈwɪkli","quiet":"kwaɪət","quit":"kwɪt","quite":"kwaɪt","r":"ɑr","rain":"reɪn","rained":"reɪnd","rains":"reɪnz","ran":"ræn","re":"ri","read":"rid","reading":"ˈrɛdɪŋ","reads":"ridz","red":"rɛd","redo":"riˈdu","remember":"rɪˈmɛmbər","repaired":"rɪˈpɛrd","require":"ˌrikˈwaɪər","rice":"raɪs","right":"raɪt","river":"ˈrɪvər","road":"roʊd","roof":"rʊf","roofs":"rufs","room":"rum","round":"raʊnd","run":"rən","running":"ˈrənɪŋ","runs":"rənz","s":"s","s-z":"ˈɛs ˈzi","said":"sɛd","same":"seɪm","sat":"sæt","saw":"sɔ","say":"seɪ","sb":"ˈsʌmbədi","school":"skul","scissors":"ˈsɪzərz","second":"ˈsɛkənd","see":"si","seeing":"siɪŋ","seen":"sin","send":"sɛnd","sent":"sɛnt","seven":"ˈsɛvən","seventeen":"ˈsɛvənˈtin","sh":"ʃ","shadowing":"ˈʃædoʊɪŋ","she":"ʃi","she's":"ʃiz","sheep":"ʃip","shopping":"ˈʃɑpɪŋ","shorts":"ʃɔrts","should":"ʃʊd","show":"ʃoʊ","since":"sɪns","sing":"sɪŋ","singing":"ˈsɪŋɪŋ","sings":"sɪŋz","sister":"ˈsɪstər","sit":"sɪt","six":"sɪks","sixteen":"ˈsɪkˈstin","sky":"skaɪ","sleeps":"slips","slept":"slɛpt","slow":"sloʊ","slowly":"sˈloʊli","smart":"smɑrt","smell":"smɛl","smith":"smɪθ","smiths":"smɪθs","so":"soʊ","so-nor":"soʊ nɔr","sofa":"ˈsoʊfə","some":"səm","somebody":"ˈsəmˌbɑdi","someone":"ˈsəmˌwən","something":"ˈsəmθɪŋ","sometimes":"ˈsəmˌtaɪmz","soon":"sun","sound":"saʊnd","speaks":"spiks","spoken":"ˈspoʊkən","st":"st","standing":"ˈstændɪŋ","stands":"stændz","stay":"steɪ","stayed":"steɪd","sth":"ˈsʌmθɪŋ","stolen":"ˈstoʊlən","stop":"stɑp","stope":"stoʊp","stopped":"stɑpt","stopping":"ˈstɑpɪŋ","street":"strit","student":"ˈstudənt","students":"ˈstudənts","studied":"ˈstədid","studies":"ˈstədiz","study":"ˈstədi","studying":"ˈstədiɪŋ","subject":"ˈsəbdʒɪkt","such":"sətʃ","suggest":"səˈdʒɛst","sun":"sən","support":"səˈpɔrt","swim":"swɪm","swimming":"sˈwɪmɪŋ","t":"ti","t-d":"ˈti ˈdi","take":"teɪk","talking":"ˈtɔkɪŋ","tall":"tɔl","taller":"ˈtɔlər","tallest":"ˈtɔlɪst","taste":"teɪst","tastes":"teɪsts","tea":"ti","teacher":"ˈtitʃər","tears":"tɪrz","teeth":"tiθ","tell":"tɛl","ten":"tɛn","terrible":"ˈtɛrəbəl","terribly":"ˈtɛrəbli","th":"θ","than":"ðən","thanks":"θæŋks","that":"ðət","that's":"ðæts","the":"ðə","their":"ðɛr","theirs":"ðɛrz","them":"ðɛm","themselves":"ðɛmˈsɛlvz","then":"ðɛn","there":"ðɛr","these":"ðiz","they":"ðeɪ","they're":"ðɛr","third":"θərd","thirds":"θərdz","thirteen":"ˈθərˈtin","thirtieth":"ˈθərtiˌɛθ","thirty":"ˈθərˌdi","this":"ðɪs","those":"ðoʊz","though":"ðoʊ","thousand":"ˈθaʊzənd","thousands":"ˈθaʊzənz","three":"θri","tianjin":"tiˈændʒɪn","ticket":"ˈtɪkɪt","time":"taɪm","times":"taɪmz","tion":"ʃən","tired":"taɪərd","to":"tɪ","today":"təˈdeɪ","tom":"tɑm","tomato":"təˈmɑˌtoʊ","tomatoes":"təˈmɑtoʊz","tomorrow":"təˈmɑˌroʊ","too":"tu","tooth":"tuθ","tour":"tʊr","tr":"tr","tree":"tri","trousers":"ˈtraʊzərz","true":"tru","ts":"tiɛs","turn":"tərn","twelfth":"twɛlfθ","twelve":"twɛlv","twentieth":"tˈwɛnˌtiɛθ","twenty":"tˈwɛnti","twenty-one":"tˈwɛntiˌwɔn","twenty-six":"ˌtwɛnti ˈsɪks","two":"tu","u":"ju","un":"ˈjuˈɛn","under":"ˈəndər","understand":"ˌəndərˈstænd","unhappy":"ənˈhæpi","university":"ˌjunəˈvərsəti","unless":"ənˈlɛs","until":"ənˈtɪl","up":"əp","upstairs":"əpˈstɛrz","us":"ʌs","useful":"ˈjusfəl","using":"ˈjuzɪŋ","usually":"ˈjuʒəwəli","v":"vi","v-ing":"ˌvi ˈɪŋ","v-pp":"ˌvi ˌpiˈpi","verb":"vərb","very":"ˈvɛri","ves":"vz","vi":"ˈvɜrb ɪnˈtrænzətɪv","view":"vju","violin":"vaɪəˈlɪn","visit":"ˈvɪzɪt","vs":"ˈvərsəz","vt":"ˈvɜrb ˈtrænzətɪv","w":"ˈdəbəlju","walked":"wɔkt","want":"wɔnt","wanted":"ˈwɔntɪd","was":"wɑz","watch":"wɔtʃ","watches":"ˈwɑtʃɪz","water":"ˈwɔtər","way":"weɪ","we":"wi","we'll":"wɪl","we're":"wɪr","weather":"ˈwɛðər","week":"wik","well":"wɛl","went":"wɛnt","were":"wər","wh":"w","what":"wət","when":"wɪn","where":"wɛr","whether":"ˈwɛðər","which":"wɪtʃ","while":"waɪl","who":"hu","whom":"hum","whose":"huz","why":"waɪ","will":"wɪl","window":"ˈwɪndoʊ","winter":"ˈwɪntər","wish":"wɪʃ","with":"wɪθ","woman":"ˈwʊmən","women":"ˈwɪmən","won":"wən","work":"wərk","works":"wərks","world":"wərld","worry":"ˈwəri","worse":"wərs","worst":"wərst","would":"wʊd","wow":"waʊ","written":"ˈrɪtən","x":"ɛks","xinjiang":"ˈzɪndʒiˈæŋ","xxxx":"ˌɛks ˌɛks ˌɛks ˈɛks","y":"waɪ","yangtze":"ˈjæŋktˈsi","year":"jɪr","year-old":"ˈjɪr oʊld","years":"jɪrz","yes":"jɛs","yesterday":"ˈjɛstərˌdeɪ","yet":"jɛt","you":"ju","you're":"jʊr","young":"jəŋ","your":"jʊr","yours":"jʊrz","yourself":"ˈjɔrsɛlf","yourselves":"ˈjɔrsɛlvz","z":"zi","zero":"ˈziroʊ"};
+    function clearSpeaking(){
+      var sp = document.querySelectorAll('.tts-word.speaking');
+      for(var k=0;k<sp.length;k++) sp[k].classList.remove('speaking');
+    }
+    var tip = document.getElementById('ttsTip');
+    var tipWord = tip ? tip.querySelector('.tts-tip-word') : null;
+    var tipIpa = tip ? tip.querySelector('.tts-tip-ipa') : null;
+    var tipTimer = null;
+    function hideTip(){
+      if(!tip) return;
+      tip.classList.remove('show');
+      tip.setAttribute('aria-hidden', 'true');
+      clearTimeout(tipTimer);
+    }
+    function showTip(el, word, ipa){
+      if(!tip || !el) return;
+      tipWord.textContent = word;
+      if(ipa){ tipIpa.textContent = '/' + ipa + '/'; tipIpa.style.display = ''; }
+      else { tipIpa.textContent = ''; tipIpa.style.display = 'none'; }
+      tip.classList.add('show');
+      tip.setAttribute('aria-hidden', 'false');
+      var r = el.getBoundingClientRect();
+      var tw = tip.offsetWidth, th = tip.offsetHeight;
+      var vw = window.innerWidth || document.documentElement.clientWidth;
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var left = r.left + r.width/2 - tw/2;
+      left = Math.max(8, Math.min(left, vw - tw - 8));
+      var top = r.top - th - 10;
+      var below = false;
+      var minTop = 64;
+      if(top < minTop){ top = r.bottom + 10; below = true; }
+      if(top + th > vh - 8 && r.top - th - 10 >= minTop){ top = r.top - th - 10; below = false; }
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+      tip.classList.toggle('below', below);
+      var ax = r.left + r.width/2 - left;
+      ax = Math.max(14, Math.min(tw - 14, ax));
+      tip.style.setProperty('--ax', ax + 'px');
+      clearTimeout(tipTimer);
+      tipTimer = setTimeout(hideTip, 4500);
+    }
+    function speak(el, w){
+      /* 字母表里 a / i 等是字母本身，不能按冠词弱读处理 */
+      var inLetters = !!(el && el.closest && el.closest('#letters'));
+      var lw = w.toLowerCase().replace(/’/g, "'");
+      var t = w;
+      if(inLetters && LETTER[lw]) t = LETTER[lw];
+      else if(FIX[lw]) t = FIX[lw];
+      var ipa = '';
+      if(inLetters && LETTER_IPA[lw]) ipa = LETTER_IPA[lw];
+      else if(IPA_DICT[lw]) ipa = IPA_DICT[lw];
+      else if(w.length === 1 && LETTER_IPA[lw]) ipa = LETTER_IPA[lw];
+      showTip(el, w, ipa);
+      if(!synth) return;
+      if(w === last && (synth.speaking || synth.pending)) return;
+      pickVoice();
+      var u = new SpeechSynthesisUtterance(t);
+      u.lang = 'en-US';
+      if(voice) u.voice = voice;
+      u.rate = 0.9;
+      clearSpeaking();
+      el.classList.add('speaking');
+      u.onend = u.onerror = function(){
+        if(el && el.classList) el.classList.remove('speaking');
+      };
+      last = w;
+      var seq = ++speakSeq;
+      var busy = synth.speaking || synth.pending;
+      try{ synth.cancel(); }catch(e){}
+      /* Chrome/Safari 在 cancel 后立刻 speak 偶尔会吞掉新发音，稍等一帧更稳 */
+      if(busy) setTimeout(function(){ if(seq === speakSeq){ try{ synth.speak(u); }catch(e){} } }, 40);
+      else { try{ synth.speak(u); }catch(e){} }
+    }
+    /* 通用朗读：取消上一次发音后读出新文本，读完/出错时回调 onend */
+    function utter(text, rate, onend){
+      if(!synth){ if(onend) setTimeout(onend, 0); return; }
+      pickVoice();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      if(voice) u.voice = voice;
+      u.rate = rate || 0.9;
+      var done = false;
+      function fin(){ if(done) return; done = true; if(onend) onend(); }
+      u.onend = u.onerror = fin;
+      var seq = ++speakSeq;
+      var busy = synth.speaking || synth.pending;
+      try{ synth.cancel(); }catch(e){}
+      if(busy) setTimeout(function(){ if(seq === speakSeq){ try{ synth.speak(u); }catch(e){ fin(); } } }, 40);
+      else { try{ synth.speak(u); }catch(e){ fin(); } }
+    }
+    /* 供「单词拼读」输入框调用：朗读单词 / 读取与补充音标词典 */
+    window.__grammarTTS = {
+      speakText: function(text, rate, onend){
+        clearSpeaking();
+        last = '';
+        utter(text, rate, onend);
+      },
+      getIPA: function(w){
+        var k = String(w || '').toLowerCase().replace(/’/g, "'");
+        return k ? (IPA_DICT[k] || '') : '';
+      },
+      setIPA: function(w, ipa){
+        var k = String(w || '').toLowerCase().replace(/’/g, "'");
+        if(k && ipa) IPA_DICT[k] = ipa;
+      },
+      letterNames: LETTER,
+      letterIPA: LETTER_IPA
+    };
+    document.addEventListener('click', function(e){
+      if(e.button && e.button !== 0) return;
+      var sel = window.getSelection && window.getSelection();
+      if(sel && String(sel).trim()) return;
+      var el = e.target;
+      if(!el || !el.closest) return;
+      var w = el.closest('.tts-word');
+      if(w) speak(w, w.textContent);
+      else hideTip();
+    }, true);
+    window.addEventListener('scroll', hideTip, {passive:true});
+    window.addEventListener('resize', hideTip);
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' || e.keyCode === 27) hideTip();
+    });
+  }
+
+  /* ---------- 单词拼读：输入英文单词 → 朗读 + 显示音标 ---------- */
+  function initSpell(){
+    var form = document.getElementById('spellForm');
+    var input = document.getElementById('spellInput');
+    var res = document.getElementById('spellResult');
+    var egs = document.getElementById('spellEgs');
+    if(!form || !input || !res) return;
+    var tts = window.__grammarTTS || null;
+
+    var cache = {};
+    try{ cache = JSON.parse(window.localStorage.getItem('grammarIPA_v1') || '{}') || {}; }catch(e){ cache = {}; }
+    function saveCache(){
+      try{ window.localStorage.setItem('grammarIPA_v1', JSON.stringify(cache)); }catch(e){}
+    }
+
+    var curWord = '';
+    var reqSeq = 0;   /* 防止慢请求覆盖掉后输入的新单词 */
+    var saySeq = 0;   /* 防止旧的「拼字母」朗读串到新单词 */
+
+    function esc(s){
+      return String(s).replace(/[&<>"']/g, function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
+    }
+
+    /* 本地词典：页面自带的 700 词美式音标 + 之前联网查过并缓存下来的词 */
+    function localIPA(w){
+      var k = w.toLowerCase();
+      if(k.length === 1 && tts && tts.letterIPA && tts.letterIPA[k]) return tts.letterIPA[k];
+      if(tts && tts.getIPA){
+        var v = tts.getIPA(k);
+        if(v) return v;
+      }
+      if(cache[k]){
+        if(tts && tts.setIPA) tts.setIPA(k, cache[k]);
+        return cache[k];
+      }
+      return '';
+    }
+
+    /* 在线词典 dictionaryapi.dev（支持跨域）：补齐本地没收录的词 */
+    function fetchIPA(w){
+      if(!window.fetch) return Promise.reject(new Error('nofetch'));
+      var url = 'https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(w);
+      var ctrl = null, timer = null;
+      try{
+        if(window.AbortController){
+          ctrl = new AbortController();
+          timer = setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 8000);
+        }
+      }catch(e){ ctrl = null; }
+      function clearT(){ if(timer){ clearTimeout(timer); timer = null; } }
+      return fetch(url, ctrl ? {signal:ctrl.signal} : undefined).then(function(r){
+        if(r.status === 404) throw new Error('notfound');
+        if(!r.ok) throw new Error('http' + r.status);
+        return r.json();
+      }).then(function(data){
+        clearT();
+        if(!Array.isArray(data) || !data.length) return '';
+        var us = '', neutral = '', uk = '', entry = '';
+        for(var i=0;i<data.length;i++){
+          var e = data[i];
+          if(!e) continue;
+          if(e.phonetic && !entry) entry = e.phonetic;
+          var arr = e.phonetics || [];
+          for(var j=0;j<arr.length;j++){
+            var p = arr[j];
+            if(!p || !p.text) continue;
+            var a = String(p.audio || '');
+            if(/-us\.mp3/i.test(a)){ if(!us) us = p.text; }
+            else if(/-uk\.mp3/i.test(a) || /-gb\.mp3/i.test(a)){ if(!uk) uk = p.text; }
+            else if(!neutral){ neutral = p.text; }
+          }
+        }
+        var best = us || neutral || entry || uk;
+        return String(best || '').replace(/^[\/\[]+|[\/\]]+$/g, '').replace(/\./g, '').replace(/ɡ/g, 'g').replace(/ɹ/g, 'r').trim();
+      }).catch(function(err){
+        clearT();
+        throw err;
+      });
+    }
+
+    function markSpeaking(on){
+      var wEl = document.getElementById('spellWord');
+      if(wEl) wEl.classList.toggle('speaking', !!on);
+    }
+
+    function sayWord(word){
+      if(!tts) return;
+      var my = ++saySeq;
+      tts.speakText(word, 0.9, function(){ if(my === saySeq) markSpeaking(false); });
+      markSpeaking(true);
+      /* 兜底：个别环境朗读结束不触发 onend，避免高亮一直挂着 */
+      setTimeout(function(){ if(my === saySeq) markSpeaking(false); }, Math.min(8000, 1500 + String(word).length * 180));
+    }
+
+    function sayLetters(word){
+      var w = String(word).replace(/[^A-Za-z]/g, '').toLowerCase();
+      if(!w || !tts) return;
+      var my = ++saySeq;
+      var shown = [], names = [];
+      for(var i=0;i<w.length;i++){
+        shown.push(w.charAt(i).toUpperCase());
+        names.push((tts.letterNames && tts.letterNames[w.charAt(i)]) || w.charAt(i));
+      }
+      var row = res.querySelector('.spell-letters');
+      if(!row){ row = document.createElement('div'); row.className = 'spell-letters'; res.appendChild(row); }
+      row.textContent = shown.join(' · ');
+      markSpeaking(true);
+      tts.speakText(names.join(', '), 0.82, function(){
+        if(my !== saySeq) return;
+        setTimeout(function(){
+          if(my !== saySeq) return;
+          tts.speakText(word, 0.9, function(){ if(my === saySeq) markSpeaking(false); });
+        }, 220);
+      });
+    }
+
+    function renderResult(word, ipa, badge, msg, isErr, keepLetters){
+      res.className = 'spell-result show';
+      var html = '<div class="spell-row">' +
+        '<span class="spell-word" id="spellWord">' + esc(word) + '</span>' +
+        (ipa ? '<span class="spell-ipa">/' + esc(ipa) + '/</span><span class="spell-badge">' + esc(badge || '美音') + '</span>' : '') +
+        '<span class="spell-acts">' +
+          '<button type="button" class="spell-act" data-act="again">再读一遍</button>' +
+          '<button type="button" class="spell-act" data-act="letters">拼字母</button>' +
+        '</span>' +
+      '</div>';
+      if(keepLetters) html += '<div class="spell-letters">' + esc(keepLetters) + '</div>';
+      if(msg) html += '<div class="spell-msg' + (isErr ? ' err' : '') + '">' + esc(msg) + '</div>';
+      res.innerHTML = html;
+    }
+    function lettersText(){
+      var row = res.querySelector('.spell-letters');
+      return row ? row.textContent : '';
+    }
+
+    function go(raw){
+      var w = String(raw || '').replace(/’/g, "'").replace(/\s+/g, ' ').trim();
+      if(!w){
+        res.className = 'spell-result show';
+        res.innerHTML = '<div class="spell-msg err">请先输入一个英文单词，例如 apple。</div>';
+        input.focus();
+        return;
+      }
+      if(!/^[A-Za-z][A-Za-z' \-]*$/.test(w)){
+        res.className = 'spell-result show';
+        res.innerHTML = '<div class="spell-msg err">只能输入英文单词（字母组成，可带撇号或连字符），例如 apple、don\'t、T-shirt。</div>';
+        input.focus();
+        return;
+      }
+      curWord = w;
+      var my = ++reqSeq;
+      var lw = w.toLowerCase();
+      var ipa = localIPA(w);
+      if(ipa){
+        renderResult(w, ipa, '美音', '', false);
+        sayWord(w);
+        return;
+      }
+      renderResult(w, '', '', '正在查询音标…', false);
+      sayWord(w);
+      fetchIPA(lw).then(function(got){
+        if(my !== reqSeq) return;
+        if(got){
+          cache[lw] = got;
+          if(tts && tts.setIPA) tts.setIPA(lw, got);
+          saveCache();
+          renderResult(w, got, '音标', '', false, lettersText());
+        }else{
+          renderResult(w, '', '', '词典暂未收录「' + w + '」的音标，发音不受影响。', false, lettersText());
+        }
+      }).catch(function(err){
+        if(my !== reqSeq) return;
+        if(err && err.message === 'notfound'){
+          renderResult(w, '', '', '词典暂未收录「' + w + '」的音标，发音不受影响。', false, lettersText());
+        }else{
+          renderResult(w, '', '', '音标查询失败（可能没有联网），发音不受影响，稍后可再试。', true, lettersText());
+        }
+      });
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      go(input.value);
+    });
+    res.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('.spell-act') : null;
+      if(!b || !curWord) return;
+      var act = b.getAttribute('data-act');
+      if(act === 'again') sayWord(curWord);
+      else if(act === 'letters') sayLetters(curWord);
+    });
+    if(egs){
+      egs.addEventListener('click', function(e){
+        var b = e.target && e.target.closest ? e.target.closest('button[data-w]') : null;
+        if(!b) return;
+        input.value = b.getAttribute('data-w');
+        go(input.value);
+      });
+    }
+  }
+
+  /* ---------- 导航高亮 ---------- */
+  function initScrollspy(){
+    var links = document.querySelectorAll('.nav-main');
+    var sections = [];
+    for(var i=0;i<links.length;i++){
+      var el = document.querySelector(links[i].getAttribute('href'));
+      if(el) sections.push({link:links[i], el:el});
+    }
+    if(!('IntersectionObserver' in window) || !sections.length) return;
+    var io = new IntersectionObserver(function(entries){
+      for(var i=0;i<entries.length;i++){
+        var en = entries[i];
+        if(en.isIntersecting){
+          for(var j=0;j<links.length;j++) links[j].classList.remove('active');
+          for(var k=0;k<sections.length;k++){
+            if(sections[k].el === en.target){ sections[k].link.classList.add('active'); break; }
+          }
+        }
+      }
+    },{rootMargin:'-20% 0px -70% 0px'});
+    for(var m=0;m<sections.length;m++) io.observe(sections[m].el);
+  }
+
+  /* ---------- 回到顶部 ---------- */
+  function initToTop(){
+    var toTop = document.getElementById('toTop');
+    if(!toTop) return;
+    function update(){
+      if(window.scrollY > 600) toTop.classList.add('show'); else toTop.classList.remove('show');
+    }
+    window.addEventListener('scroll', update, {passive:true});
+    update();
+    toTop.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+
+  /* ---------- 语法体系总览（可点击跳转） ---------- */
+  function initChart(){
+      var el = document.getElementById('grammarTree');
+      var box = el ? el.parentElement : null;
+      var fb = document.getElementById('chartFallback');
+      if(!el) return;
+      var MAP = {
+        '26字母':'letters','48音标':'sec-ipa','10词性':'sec-poi',
+        '名词':'sec-nouns','代词':'sec-pronouns','动词':'sec-verbs','形容词':'sec-adjs','副词':'sec-adverbs',
+        '数词':'sec-numerals','冠词 a/an':'sec-articles','介词':'sec-preps','连词':'sec-conjs','感叹词':'sec-interj',
+        '18疑问词':'sec-questions','8句子成分':'sec-components','8句型结构':'sec-str-structures',
+        '5从句':'sec-str-clauses','4句子种类':'sec-str-types','8时态速查':'sec-ten-8','16时态详解':'sec-ten-detail',
+        '被动语态':'sec-passive','虚拟语气':'sec-subjunctive',
+        'There be vs have':'diff-therebe','some vs any':'diff-someany','谓语vs非谓语':'diff-verb','必备技巧':'sec-tips'
+      };
+      var CATS = [
+        {name:'词法', color:'#2f7de1', items:['26字母','48音标','10词性','名词','代词','动词','形容词','副词','数词','冠词 a/an','介词','连词','感叹词']},
+        {name:'句法', color:'#16a085', items:['18疑问词','8句子成分','8句型结构','5从句','4句子种类']},
+        {name:'时态', color:'#e67e22', items:['8时态速查','16时态详解','被动语态','虚拟语气']},
+        {name:'英文小技巧', color:'#8e44ad', items:['There be vs have','some vs any','谓语vs非谓语','必备技巧']}
+      ];
+      var chart = null, resizeT = null, observed = false;
+      function showFallback(show){
+        if(fb) fb.classList.toggle('show', show);
+        if(box) box.classList.toggle('no-chart', show);
+      }
+      function buildData(small){
+        var data = {
+          name:'英语语法', symbolSize: small ? 40 : 56,
+          itemStyle:{color:'#1d63d8',borderColor:'#fff',borderWidth:3},
+          label:{show:true,position:'inside',rotate:0,fontSize: small ? 10.5 : 12,fontWeight:700,color:'#fff'},
+          children:[]
+        };
+        for(var i=0;i<CATS.length;i++){
+          var c = CATS[i];
+          var cat = {
+            name:c.name, symbolSize: small ? 14 : 20,
+            itemStyle:{color:c.color},
+            label:{rotate:0,fontSize: small ? 10 : 12,fontWeight:700,color:'#33404f'},
+            children:[]
+          };
+          for(var k=0;k<c.items.length;k++){
+            cat.children.push({
+              name:c.items[k], symbolSize: small ? 6 : 8,
+              itemStyle:{color:c.color},
+              label:{rotate:0,fontSize: small ? 8.5 : 10,color:'#57606a'}
+            });
+          }
+          data.children.push(cat);
+        }
+        return data;
+      }
+      function getWidth(){
+        if(el.clientWidth) return el.clientWidth;
+        if(box) return Math.max(0, box.clientWidth - 30);
+        return 0;
+      }
+      function render(){
+        if(!window.echarts) return false;
+        var w = getWidth() || 900;
+        if(w < 480){ showFallback(true); return true; }
+        showFallback(false);
+        chart = echarts.getInstanceByDom(el) || echarts.init(el);
+        chart.resize();
+        var small = w < 560;
+        chart.setOption({
+          tooltip:{trigger:'item',triggerOn:'click',renderMode:'richText',confine:true,formatter:function(p){ return (p && p.data && p.data.name) || ''; }},
+          series:[{
+            type:'tree', layout:'radial',
+            data:[buildData(small)],
+            top: small ? 24 : 60, bottom: small ? 24 : 60, left: small ? 72 : 36, right: small ? 72 : 36,
+            symbol:'circle',
+            initialTreeDepth:3, expandAndCollapse:false, roam:false,
+            itemStyle:{borderColor:'#fff',borderWidth:1.5},
+            lineStyle:{color:'#b8cdea',width:1.2,curveness:0.5},
+            label:{show:true,rotate:0,fontSize:10,color:'#57606a'},
+            leaves:{label:{show:true}},
+            emphasis:{focus:'descendant'}
+          }]
+        }, true);
+        chart.off('click');
+        chart.on('click', function(params){
+          var name = params && params.data && params.data.name;
+          if(name && MAP[name]){
+            var el2 = document.getElementById(MAP[name]);
+            if(el2) el2.scrollIntoView({behavior:'smooth'});
+          }
+        });
+        return true;
+      }
+      function hookResize(){
+        if(observed) return;
+        observed = true;
+        function onResize(){
+          clearTimeout(resizeT);
+          resizeT = setTimeout(function(){ if(window.echarts) render(); }, 150);
+        }
+        if('ResizeObserver' in window){
+          try{ new ResizeObserver(onResize).observe(box || el); return; }catch(e){}
+        }
+        window.addEventListener('resize', onResize);
+      }
+      function start(){
+        if(!window.echarts) return false;
+        try{
+          if(!render()){ showFallback(true); return false; }
+          hookResize();
+          return true;
+        }catch(e){
+          showFallback(true);
+          return false;
+        }
+      }
+      if(window.echarts){ start(); return; }
+      showFallback(true);
+      var script = document.querySelector('script[src*="echarts"]');
+      var settled = false;
+      function onReady(){
+        if(settled) return;
+        settled = true;
+        if(!start()) showFallback(true);
+      }
+      if(script){
+        script.addEventListener('load', onReady);
+        script.addEventListener('error', function(){ settled = true; showFallback(true); });
+      }
+      setTimeout(function(){ if(window.echarts) onReady(); }, 0);
+    }
+  /* ---------- 方位介词渲染 ---------- */
+  var CYL = '<g fill="#e8f1ec" stroke="#2e5b47" stroke-width="1.5"><ellipse cx="32" cy="24" rx="16" ry="5.5"/><rect x="16" y="24" width="32" height="26"/><path d="M16 50a16 5.5 0 0 0 32 0z"/></g>';
+  function dot(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="4.6" fill="#e58a1d" stroke="#b05e0b" stroke-width="1"/>';}
+  function arrow(x1,y1,x2,y2,dash){
+    var d = dash ? ' stroke-dasharray="4 3"' : '';
+    return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#1d63d8" stroke-width="2.2" marker-end="url(#ah)"'+d+'/>';
+  }
+  function smallCyl(x){return '<g fill="#e8f1ec" stroke="#2e5b47" stroke-width="1.2"><ellipse cx="'+x+'" cy="24" rx="8" ry="3"/><rect x="'+(x-8)+'" y="24" width="16" height="22"/><path d="M'+(x-8)+' 46a8 3 0 0 0 16 0z"/></g>';}
+  var ARROW_DEF = '<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#1d63d8"/></marker></defs>';
+  function svgFor(type){
+    var body = '';
+    switch(type){
+      case 'in': case 'inside': body = CYL + dot(32,38); break;
+      case 'on': body = CYL + dot(32,20); break;
+      case 'over': body = CYL + dot(32,11); break;
+      case 'under': body = CYL + dot(32,62); break;
+      case 'above': body = CYL + dot(47,15); break;
+      case 'below': body = CYL + dot(47,55); break;
+      case 'up': body = CYL + arrow(32,52,32,12); break;
+      case 'down': body = CYL + arrow(32,12,32,52); break;
+      case 'to': body = CYL + arrow(4,37,16,37); break;
+      case 'from': body = CYL + arrow(48,37,60,37); break;
+      case 'through': body = CYL + arrow(4,38,60,38,true); break;
+      case 'across': body = CYL + arrow(4,17,60,17); break;
+      case 'into': body = CYL + arrow(6,37,30,37); break;
+      case 'onto': body = CYL + arrow(12,60,30,23); break;
+      case 'out of': body = CYL + arrow(36,37,58,37); break;
+      case 'around': body = CYL + '<ellipse cx="32" cy="37" rx="24" ry="18" fill="none" stroke="#1d63d8" stroke-width="2" stroke-dasharray="5 4"/>'; break;
+      case 'beside': case 'by': body = CYL + dot(52,37); break;
+      case 'next to': body = CYL + dot(50,28); break;
+      case 'near': body = CYL + dot(55,45); break;
+      case 'against': body = CYL + dot(50,45); break;
+      case 'between': body = smallCyl(14) + smallCyl(50) + dot(32,37); break;
+      case 'among': body = smallCyl(10) + smallCyl(32) + smallCyl(54) + dot(21,37); break;
+      case 'behind': body = CYL + dot(21,16); break;
+      case 'in front of': body = CYL + dot(32,55); break;
+      case 'before': body = CYL + dot(21,58); break;
+      case 'outside': body = CYL + dot(50,13); break;
+      case 'along': body = CYL + arrow(58,58,58,14); break;
+      default: body = CYL;
+    }
+    return '<svg viewBox="0 0 64 64" aria-hidden="true">' + ARROW_DEF + body + '</svg>';
+  }
+
+  var PREPS = [
+    {w:'in', m:'在…里面', t:'in', ex:'The cat is in the box.', cn:'猫在盒子里。'},
+    {w:'on', m:'在…上面', t:'on', ex:'The book is on the desk.', cn:'书在桌面上。'},
+    {w:'under', m:'在…正下方', t:'under', ex:'The ball is under the chair.', cn:'球在椅子正下方。'},
+    {w:'over', m:'在…正上方（不接触）', t:'over', ex:'The plane flies over the city.', cn:'飞机飞过城市上方。'},
+    {w:'above', m:'在…上方（不一定正对）', t:'above', ex:'The picture is above the sofa.', cn:'画挂在沙发上方。'},
+    {w:'below', m:'在…下方（不一定正对）', t:'below', ex:'The shoes are below the bed.', cn:'鞋在床的下方。'},
+    {w:'up', m:'向上', t:'up', ex:'Go up the stairs.', cn:'上楼。'},
+    {w:'down', m:'向下', t:'down', ex:'Walk down the hill.', cn:'走下山丘。'},
+    {w:'to', m:'朝向 / 到…', t:'to', ex:'Go to school.', cn:'去学校。'},
+    {w:'from', m:'从…来', t:'from', ex:'I come from Beijing.', cn:'我来自北京。'},
+    {w:'through', m:'穿过（内部）', t:'through', ex:'The train goes through the tunnel.', cn:'火车穿过隧道。'},
+    {w:'across', m:'横过（表面）', t:'across', ex:'Walk across the street.', cn:'横过马路。'},
+    {w:'into', m:'进入', t:'into', ex:'Come into the room.', cn:'进入房间。'},
+    {w:'onto', m:'到…上面', t:'onto', ex:'Jump onto the bed.', cn:'跳到床上。'},
+    {w:'out of', m:'从…出来', t:'out of', ex:'Get out of the car.', cn:'从车里出来。'},
+    {w:'around', m:'围绕', t:'around', ex:'The earth moves around the sun.', cn:'地球绕太阳转。'},
+    {w:'beside', m:'在…旁边', t:'beside', ex:'Sit beside me.', cn:'坐在我旁边。'},
+    {w:'by', m:'在…旁边 / 乘', t:'by', ex:'Stand by the window.', cn:'站在窗边。'},
+    {w:'next to', m:'紧挨着', t:'next to', ex:'The bank is next to the shop.', cn:'银行紧挨着商店。'},
+    {w:'near', m:'在…附近', t:'near', ex:'The school is near my home.', cn:'学校在我家附近。'},
+    {w:'against', m:'靠着 / 顶着', t:'against', ex:'The ladder is against the wall.', cn:'梯子靠着墙。'},
+    {w:'between', m:'在…之间（两者）', t:'between', ex:'Sit between Tom and Lily.', cn:'坐在汤姆和莉莉之间。'},
+    {w:'among', m:'在…之中（三者以上）', t:'among', ex:'She is among the crowd.', cn:'她在人群之中。'},
+    {w:'behind', m:'在…后面', t:'behind', ex:'The garden is behind the house.', cn:'花园在房子后面。'},
+    {w:'in front of', m:'在…前面', t:'in front of', ex:'Stand in front of the class.', cn:'站在全班面前。'},
+    {w:'before', m:'在…之前（时间/位置）', t:'before', ex:'He stood before the door.', cn:'他站在门前。'},
+    {w:'outside', m:'在…外面', t:'outside', ex:'Wait outside the gate.', cn:'在大门外等候。'},
+    {w:'along', m:'沿着', t:'along', ex:'Walk along the river.', cn:'沿着河边走。'},
+    {w:'from…to', m:'从…到…', t:'to', ex:'From Monday to Friday.', cn:'从周一到周五。'},
+    {w:'at', m:'在（某一点/时刻）', t:'on', ex:'at the door / at 8:00.', cn:'在门口 / 在八点。'}
+  ];
+
+  function renderPreps(){
+    var box = document.getElementById('prepGrid');
+    if(!box) return;
+    var html = '';
+    for(var i=0;i<PREPS.length;i++){
+      var p = PREPS[i];
+      html += '<div class="card prep-card">' + svgFor(p.t)
+        + '<div class="pc-txt"><div class="pc-word">' + p.w + '</div>'
+        + '<div class="pc-mean">' + p.m + '</div>'
+        + '<div class="pc-ex">' + p.ex + '</div><div class="pc-cn">' + p.cn + '</div></div></div>';
+    }
+    box.innerHTML = html;
+  }
+
+  /* ---------- 左侧悬浮目录树 ---------- */
+  function initSideTree(){
+      var tree = document.getElementById('sideTree');
+      var list = document.getElementById('stList');
+      var openBtn = document.getElementById('stOpen');
+      var colBtn = document.getElementById('stCollapse');
+      if(!tree || !list) return;
+      var L1NAME = {
+        'sec-words':'基础 · 字母 · 音标 · 词性',
+        'sec-nouns':'名词',
+        'sec-pronouns':'代词',
+        'sec-verbs':'动词',
+        'sec-adjs':'形容词',
+        'sec-adverbs':'副词',
+        'sec-numerals':'数词',
+        'sec-articles':'冠词',
+        'sec-preps':'介词',
+        'sec-conjs':'连词与感叹词',
+        'sec-questions':'疑问词',
+        'sec-components':'句子成分',
+        'sec-structures':'句型结构',
+        'sec-tenses':'时态',
+        'sec-passive':'被动语态',
+        'sec-subjunctive':'虚拟语气',
+        'sec-diffs':'英文小技巧',
+        'sec-tips':'必备技巧'
+      };
+      var TREE3 = {
+        '1.2 美式音标': ['单元音（前 / 中 / 后元音）','双元音（开合 / 卷舌双元音）','辅音（爆破 / 摩擦 / 破擦 / 鼻音 / 舌边音 / 半元音）'],
+        '1.3 十大词性': ['名词','代词','动词','形容词','副词','数词','冠词','介词','连词','感叹词'],
+        '1.4 常见词形变化': ['-ing 变化','-ed 变化','-ly 副词','-y 变形容词'],
+        '3.2 代词的 8 大分类': ['人称代词','物主代词','反身代词','指示代词','不定代词','疑问代词','关系代词','相互代词'],
+        '4.1 动词的四大家族': ['实义动词','系动词','助动词','情态动词'],
+        '4.13 非谓语动词': ['to do 不定式','doing 动名词','doing / done 分词','独立主格','with 复合结构'],
+        '8.1 不定冠词 a / an': ['a：辅音音素前','an：元音音素前','判断看读音不看字母'],
+        '8.2 定冠词 the': ['特指双方知道','上文提到过','独一无二','最高级与序数词','乐器','姓氏复数与江河湖海'],
+        '8.3 零冠词': ['复数名词泛指','不可数名词','三餐','球类棋类','学科语言','专有名词'],
+        '10.1 并列连词': ['and（并列）','but（转折）','or（选择）','so（结果）'],
+        '10.2 从属连词': ['时间 when / while','条件 if / unless','原因 because','让步 although'],
+        '13.4 名词性从句': ['主语从句','宾语从句','表语从句','同位语从句'],
+        '13.5 强调句': ['强调主语 / 时间 / 地点','判断法','do / does / did 强调动词'],
+        '13.6 倒装句': ['完全倒装（地点词开头）','部分倒装（否定 / only 开头）','so / nor 表「也 / 也不」'],
+        '13.7 省略句': ['回答省略','连词后省略','不定式省略','感叹句省略','口语短句'],
+        '14.1 16 种时态结构总表': ['一般时态','进行时态','完成时态','完成进行时态'],
+        '14.2 8 大核心时态速查': ['一般四时态','进行两时态','完成两时态'],
+        '14.3 16 种时态逐条详解': ['一般现在 / 过去 / 将来','进行时态','完成时态','完成进行时态'],
+        '口语 01': ['here we go / there we go','here we are / there we are','here you go / here you are','there you are / there you go'],
+        '口语 02': ['are you（状态）','do you（习惯）','can / could（能力 / 请求）','will / would（意愿 / 邀请）'],
+        '口语 03': ['have（抓在手里）','have to（不得不）','did vs have（问作业）'],
+        '口语 04': ['for（画饼 · 打算）','to（执行 · 已送到）'],
+        '口语 05': ['状态与情绪','拒绝与回应','请求与客套','短句大杂烩'],
+        '口语 06': ['I get it（理解动作）','Got it（理解结果）','You get it?'],
+        '口语 07': ['nice / good / fine / well','keep it up vs keep going','take（吃药）','want to 句型'],
+        '口语 08': ['轻读顺口溜']
+      };
+      var html = '';
+      var secs = document.querySelectorAll('section[id]');
+      for(var i=0;i<secs.length;i++){
+        var sec = secs[i];
+        if(sec.id === 'sec-overview') continue;
+        var name = L1NAME[sec.id] || sec.id;
+        var kids = sec.querySelectorAll('h3');
+        var sub = '';
+        var k;
+        for(k=0;k<kids.length;k++){
+          var h3 = kids[k];
+          if(!h3.id) h3.id = sec.id + '-h' + (k+1);
+          var txt = h3.textContent.replace(/\s+/g,' ').trim();
+          var g = '';
+          var t3 = null;
+          for(var key in TREE3){
+            if(txt.indexOf(key) === 0){ t3 = TREE3[key]; break; }
+          }
+          if(t3 && t3.length){
+            g = '<ul class="tl3">';
+            for(var g2=0;g2<t3.length;g2++) g += '<li><a href="#' + h3.id + '">' + t3[g2] + '</a></li>';
+            g += '</ul>';
+          }
+          sub += '<li class="tl2"><a class="tl2-head' + (g ? ' has-sub' : '') + '" href="#' + h3.id + '">' + txt + '</a>' + g + '</li>';
+        }
+        var arrow = '<svg class="arr" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>';
+        html += '<li class="tl1"><div class="tl1-head" role="button" tabindex="0" aria-expanded="false" data-id="' + sec.id + '">' + arrow + '<span>' + name + '</span></div><ul class="tl2">' + sub + '</ul></li>';
+      }
+      list.innerHTML = html;
+
+      function isDesktop(){ return window.innerWidth >= 1200; }
+      function closeMobile(){
+        tree.classList.remove('mobile-open');
+        document.body.classList.remove('tree-open');
+      }
+      function openMobile(){
+        tree.classList.add('mobile-open');
+        document.body.classList.add('tree-open');
+      }
+      function scrollToId(id){
+        var el = document.getElementById(id);
+        if(!el) return;
+        if(!isDesktop()) closeMobile();
+        var y = el.getBoundingClientRect().top + window.pageYOffset - 64;
+        window.scrollTo({top:y, behavior:'smooth'});
+        if(history.replaceState){
+          try{ history.replaceState(null, '', '#' + id); }catch(e){}
+        }
+      }
+      list.addEventListener('click', function(e){
+        var t = e.target;
+        var head2 = t.closest ? t.closest('.tl2-head') : null;
+        if(head2){
+          e.preventDefault();
+          var li2 = head2.parentNode;
+          if(li2.querySelector('ul.tl3')) li2.classList.toggle('open');
+          scrollToId(head2.getAttribute('href').slice(1));
+          return;
+        }
+        var head = t.closest ? t.closest('.tl1-head') : null;
+        if(head){
+          e.preventDefault();
+          var li = head.parentNode;
+          var open = li.classList.contains('open');
+          var all = list.querySelectorAll('.tl1.open');
+          for(var j=0;j<all.length;j++){
+            all[j].classList.remove('open');
+            var hh = all[j].querySelector('.tl1-head');
+            if(hh) hh.setAttribute('aria-expanded', 'false');
+          }
+          if(!open){
+            li.classList.add('open');
+            head.setAttribute('aria-expanded', 'true');
+          }
+          return;
+        }
+        var a = t.closest ? t.closest('a') : null;
+        if(a){
+          e.preventDefault();
+          var href = a.getAttribute('href');
+          if(href && href.charAt(0) === '#') scrollToId(href.slice(1));
+        }
+      });
+      list.addEventListener('keydown', function(e){
+        if(e.key !== 'Enter' && e.key !== ' ') return;
+        var head = e.target && e.target.closest ? e.target.closest('.tl1-head') : null;
+        if(head){ e.preventDefault(); head.click(); }
+      });
+      if(openBtn){
+        openBtn.addEventListener('click', function(e){
+          e.stopPropagation();
+          if(isDesktop()) document.body.classList.remove('side-collapsed');
+          else if(tree.classList.contains('mobile-open')) closeMobile();
+          else openMobile();
+        });
+      }
+      if(colBtn){
+        colBtn.addEventListener('click', function(){
+          if(isDesktop()) document.body.classList.add('side-collapsed');
+          else closeMobile();
+        });
+      }
+      document.addEventListener('click', function(e){
+        if(isDesktop() || !tree.classList.contains('mobile-open')) return;
+        var t = e.target;
+        if(t && t.closest && (t.closest('#sideTree') || t.closest('#stOpen'))) return;
+        closeMobile();
+      });
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && !isDesktop() && tree.classList.contains('mobile-open')) closeMobile();
+      });
+      window.addEventListener('resize', function(){
+        if(isDesktop()) closeMobile();
+      });
+      if(window.matchMedia){
+        var mql = window.matchMedia('(min-width:1200px)');
+        var onMql = function(){ if(mql.matches) closeMobile(); };
+        if(mql.addEventListener) mql.addEventListener('change', onMql);
+        else if(mql.addListener) mql.addListener(onMql);
+      }
+      var tl1Map = {};
+      var tl1s = list.querySelectorAll('.tl1');
+      for(var q=0;q<tl1s.length;q++){
+        var did = tl1s[q].querySelector('.tl1-head').getAttribute('data-id');
+        if(did) tl1Map[did] = tl1s[q];
+      }
+      var activeSec = null;
+      if('IntersectionObserver' in window){
+        var io = new IntersectionObserver(function(entries){
+          for(var r=0;r<entries.length;r++){
+            var en = entries[r];
+            if(en.isIntersecting && en.intersectionRatio > 0){
+              var sid = en.target.id;
+              if(sid === activeSec) continue;
+              activeSec = sid;
+              var cur = list.querySelector('.tl1-head.active');
+              if(cur) cur.classList.remove('active');
+              if(tl1Map[sid]){
+                var hd = tl1Map[sid].querySelector('.tl1-head');
+                if(hd) hd.classList.add('active');
+              }
+            }
+          }
+        },{rootMargin:'-15% 0px -65% 0px'});
+        for(var u=0;u<secs.length;u++){
+          if(secs[u].id && secs[u].id !== 'sec-overview') io.observe(secs[u]);
+        }
+      }
+    }
+
+  function boot(){
+    safe(renderPreps);
+    safe(initTTS);
+    safe(initSpell);
+    safe(initSideTree);
+    safe(initChart);
+    safe(initScrollspy);
+    safe(initToTop);
+  }
+  /* 脚本位于 body 末尾，DOM 已解析完成：立即初始化，不再等待慢/挂起的第三方脚本 */
+  boot();
+})();
+</script>
+
+</body>
+</html>
